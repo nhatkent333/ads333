@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn Tập KHTN 7 - Phân Môn Vật Lý (Đề Cương KTTX Lần 2)</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --success-border: #86efac;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --danger-border: #fca5a5;
+      --warning: #d97706;
+      --warning-bg: #fef3c7;
+      --bg-page: #f1f5f9;
+      --bg-card: #ffffff;
+      --text-main: #0f172a;
+      --text-sub: #334155;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.55;
+      padding: 18px 12px 72px;
+    }
+
+    .container {
+      max-width: 880px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+
+    /* Header */
+    .quiz-header {
+      padding: 20px 22px;
+      margin-bottom: 16px;
+      position: sticky;
+      top: 10px;
+      z-index: 50;
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .quiz-title {
+      margin: 0 0 4px;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .quiz-subtitle {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .stats-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      color: var(--text-sub);
+    }
+
+    .badge.score {
+      background: var(--primary-soft);
+      border-color: #bfdbfe;
+      color: var(--primary);
+    }
+
+    .badge.correct {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+      color: var(--success);
+    }
+
+    .badge.wrong {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+      color: var(--danger);
+    }
+
+    .progress-wrap {
+      width: 100%;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #3b82f6, #16a34a);
+      transition: width 0.25s ease;
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--text-sub);
+      font-size: 0.86rem;
+      font-weight: 600;
+      padding: 7px 13px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: #f8fafc;
+      border-color: #cbd5e1;
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    .btn-success {
+      background: var(--success);
+      border-color: var(--success);
+      color: #ffffff;
+    }
+
+    .btn-success:hover:not(:disabled) {
+      background: #15803d;
+    }
+
+    .btn-warning {
+      background: var(--warning-bg);
+      border-color: #fcd34d;
+      color: #92400e;
+    }
+
+    .btn.active-mode {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* Theory Summary */
+    .theory-card {
+      padding: 16px 20px;
+      margin-bottom: 16px;
+    }
+
+    .theory-toggle {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: none;
+      border: none;
+      padding: 0;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-main);
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .theory-body {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 0.93rem;
+      color: var(--text-sub);
+    }
+
+    .theory-body.hidden {
+      display: none;
+    }
+
+    .theory-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+
+    .theory-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+
+    .theory-box h3 {
+      margin: 0 0 8px;
+      font-size: 0.96rem;
+      color: var(--primary);
+    }
+
+    .theory-box ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    .theory-box li {
+      margin-bottom: 5px;
+    }
+
+    .formula-pill {
+      display: inline-block;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 2px 7px;
+      font-family: Consolas, Monaco, monospace;
+      font-weight: 700;
+      color: #0f172a;
+      font-size: 0.88rem;
+    }
+
+    /* Question Palette */
+    .palette-card {
+      padding: 14px 18px;
+      margin-bottom: 16px;
+    }
+
+    .palette-title {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(36px, 1fr));
+      gap: 6px;
+    }
+
+    .pal-item {
+      height: 34px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--text-sub);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+
+    .pal-item:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .pal-item.answered {
+      background: var(--primary-soft);
+      border-color: #93c5fd;
+      color: var(--primary);
+    }
+
+    .pal-item.correct {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+      color: var(--success);
+    }
+
+    .pal-item.wrong {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+      color: var(--danger);
+    }
+
+    /* Result Banner */
+    .result-banner {
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      border-left: 5px solid var(--primary);
+      display: none;
+    }
+
+    .result-banner.show {
+      display: block;
+    }
+
+    .result-banner h2 {
+      margin: 0 0 6px;
+      font-size: 1.15rem;
+    }
+
+    .result-banner p {
+      margin: 0;
+      color: var(--text-sub);
+      font-size: 0.94rem;
+    }
+
+    /* Question Cards */
+    .question-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .q-card {
+      padding: 18px 20px;
+      scroll-margin-top: 170px;
+    }
+
+    .q-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .q-text {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .q-num {
+      color: var(--primary);
+      font-weight: 700;
+      margin-right: 4px;
+    }
+
+    .q-status {
+      flex-shrink: 0;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      display: none;
+    }
+
+    .q-status.correct {
+      display: inline-block;
+      background: var(--success-bg);
+      color: var(--success);
+    }
+
+    .q-status.wrong {
+      display: inline-block;
+      background: var(--danger-bg);
+      color: var(--danger);
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 9px;
+    }
+
+    .option-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      width: 100%;
+      text-align: left;
+      padding: 11px 13px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: #ffffff;
+      color: var(--text-main);
+      font-size: 0.94rem;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: #93c5fd;
+      background: #f8fafc;
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .opt-letter {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: #f1f5f9;
+      color: var(--text-sub);
+      font-weight: 700;
+      font-size: 0.84rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .option-btn.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .option-btn.selected .opt-letter {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .option-btn.correct {
+      border-color: var(--success);
+      background: var(--success-bg);
+    }
+
+    .option-btn.correct .opt-letter {
+      background: var(--success);
+      color: #ffffff;
+    }
+
+    .option-btn.wrong {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+    }
+
+    .option-btn.wrong .opt-letter {
+      background: var(--danger);
+      color: #ffffff;
+    }
+
+    .explanation {
+      margin-top: 12px;
+      padding: 10px 13px;
+      border-radius: 9px;
+      background: #f8fafc;
+      border-left: 3.5px solid var(--primary);
+      font-size: 0.89rem;
+      color: var(--text-sub);
+      display: none;
+    }
+
+    .explanation.show {
+      display: block;
+    }
+
+    .explanation strong {
+      color: var(--text-main);
+    }
+
+    @media (max-width: 600px) {
+      .quiz-header {
+        position: static;
+        padding: 16px;
+      }
+      .q-card {
+        padding: 15px;
+      }
+      .options-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="card quiz-header">
+      <div class="header-top">
+        <div>
+          <h1 class="quiz-title">Đề Cương KTTX - KHTN 7 (Lần 2) · Phân Môn Vật Lý</h1>
+          <p class="quiz-subtitle">Bài 8: Tốc độ chuyển động &amp; Bài 9: Đo tốc độ (30 câu trắc nghiệm)</p>
+        </div>
+        <div class="stats-row">
+          <span class="badge" id="stat-progress">Đã làm: 0/30</span>
+          <span class="badge correct" id="stat-correct">Đúng: 0</span>
+          <span class="badge wrong" id="stat-wrong">Sai: 0</span>
+          <span class="badge score" id="stat-score">Điểm: 0.0</span>
+        </div>
+      </div>
+
+      <div class="progress-wrap">
+        <div class="progress-bar" id="progress-bar"></div>
+      </div>
+
+      <div class="controls-row">
+        <div class="btn-group">
+          <button class="btn active-mode" id="btn-mode-practice" type="button">Ôn luyện (Chấm ngay)</button>
+          <button class="btn" id="btn-mode-exam" type="button">Thi thử (Nộp bài)</button>
+          <button class="btn btn-success" id="btn-submit-exam" type="button" style="display: none;">Nộp bài</button>
+        </div>
+        <div class="btn-group">
+          <button class="btn btn-warning" id="btn-retry-wrong" type="button" style="display: none;">Làm lại câu sai</button>
+          <button class="btn" id="btn-shuffle" type="button">Trộn câu hỏi</button>
+          <button class="btn" id="btn-reset" type="button">Làm lại từ đầu</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Theory Summary -->
+    <section class="card theory-card">
+      <button class="theory-toggle" id="theory-toggle" type="button" aria-expanded="false">
+        <span>📘 A. Nội dung trọng tâm ôn tập (Bài 8 &amp; Bài 9)</span>
+        <span id="theory-arrow">▼ Mở rộng</span>
+      </button>
+      <div class="theory-body hidden" id="theory-body">
+        <div class="theory-grid">
+          <div class="theory-box">
+            <h3>Bài 8: Tốc độ chuyển động</h3>
+            <ul>
+              <li><strong>Ý nghĩa vật lí:</strong> Tốc độ cho biết mức độ nhanh hay chậm của chuyển động.</li>
+              <li><strong>Đơn vị thường dùng:</strong> <span class="formula-pill">m/s</span> và <span class="formula-pill">km/h</span>.</li>
+              <li><strong>Đổi đơn vị nhanh:</strong> <span class="formula-pill">1 m/s = 3,6 km/h</span> (km/h → m/s chia 3,6; m/s → km/h nhân 3,6).</li>
+              <li><strong>Công thức:</strong> <span class="formula-pill">v = s / t</span>, suy ra <span class="formula-pill">s = v · t</span> và <span class="formula-pill">t = s / v</span>.</li>
+              <li><strong>Tốc độ trung bình:</strong> Bằng tổng quãng đường chia cho tổng thời gian đi hết quãng đường đó.</li>
+            </ul>
+          </div>
+          <div class="theory-box">
+            <h3>Bài 9: Đo tốc độ</h3>
+            <ul>
+              <li><strong>Trong phòng thực hành:</strong> Đo tốc độ bằng <em>đồng hồ bấm giây</em> hoặc <em>cổng quang điện</em> (kết hợp đồng hồ đo thời gian hiện số).</li>
+              <li><strong>Trong giao thông:</strong> Dùng thiết bị <em>“bắn tốc độ”</em> (gồm <strong>camera và máy tính</strong>) để kiểm tra tốc độ phương tiện trên đường bộ.</li>
+              <li><strong>An toàn giao thông:</strong> Tuân thủ tốc độ quy định và giữ khoảng cách an toàn giúp giảm nguy cơ tai nạn.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Result Banner -->
+    <section class="card result-banner" id="result-banner">
+      <h2 id="result-title">Kết quả làm bài</h2>
+      <p id="result-desc"></p>
+    </section>
+
+    <!-- Question Palette -->
+    <section class="card palette-card">
+      <div class="palette-title">Danh sách câu hỏi (bấm để nhảy nhanh)</div>
+      <div class="palette-grid" id="palette-grid"></div>
+    </section>
+
+    <!-- Questions -->
+    <main class="question-list" id="question-list"></main>
+  </div>
+
+  <script>
+    const ORIGINAL_QUESTIONS = [
+      {
+        id: 1,
+        question: "Tốc độ là đại lượng cho biết :",
+        options: [
+          "mức độ nhanh hay chậm của chuyển động.",
+          "quỹ đạo chuyển động của vật.",
+          "hướng chuyển động của vật.",
+          "nguyên nhân vật chuyển động."
+        ],
+        answer: 0,
+        explain: "Tốc độ là đại lượng vật lí đặc trưng cho mức độ nhanh hay chậm của chuyển động."
+      },
+      {
+        id: 2,
+        question: "Trong các đơn vị sau đây, đơn vị nào là đơn vị của tốc độ?",
+        options: ["km.s", "m/s", "m.phút", "s/m"],
+        answer: 1,
+        explain: "Đơn vị đo tốc độ bằng đơn vị độ dài chia đơn vị thời gian, trong đó m/s là đơn vị chuẩn (SI)."
+      },
+      {
+        id: 3,
+        question: "Trong các đơn vị sau đây, đơn vị nào là đơn vị của tốc độ?",
+        options: ["km/h", "km.h", "m.s", "s/m"],
+        answer: 0,
+        explain: "km/h là đơn vị đo tốc độ thường dùng (quãng đường km chia thời gian giờ)."
+      },
+      {
+        id: 4,
+        question: "Đơn vị đo vận tốc thường dùng là :",
+        options: ["m/s và mm", "m/s và km/h", "km/h và cm", "m và km"],
+        answer: 1,
+        explain: "Hai đơn vị đo tốc độ (vận tốc) thường dùng nhất là m/s và km/h."
+      },
+      {
+        id: 5,
+        question: "54 km/h tương ứng với bao nhiêu m/s?",
+        options: ["20 m/s", "25 m/s", "30 m/s", "15 m/s"],
+        answer: 3,
+        explain: "Đổi km/h sang m/s ta chia cho 3,6: 54 : 3,6 = 15 m/s."
+      },
+      {
+        id: 6,
+        question: "72 km/h tương ứng với bao nhiêu m/s?",
+        options: ["30 m/s", "25 m/s", "15 m/s", "20 m/s"],
+        answer: 3,
+        explain: "72 : 3,6 = 20 m/s."
+      },
+      {
+        id: 7,
+        question: "Điền đáp án thích hợp vào chỗ trống: 10 m/s = …. km/h.",
+        options: ["0,36 km/h", "3,6 km/h", "36 km/h", "360 km/h"],
+        answer: 2,
+        explain: "Đổi m/s sang km/h ta nhân với 3,6: 10 × 3,6 = 36 km/h."
+      },
+      {
+        id: 8,
+        question: "Tốc độ của một vật là 15 m/s. Kết quả nào sau đây tương ứng với tốc độ trên?",
+        options: ["60 km/h", "54 km/h", "36 km/h", "48 km/h"],
+        answer: 1,
+        explain: "15 × 3,6 = 54 km/h."
+      },
+      {
+        id: 9,
+        question: "Công thức nào sau đây là công thức tính tốc độ chuyển động của vật?",
+        options: ["v = s/t", "v = s.t", "s = v.t", "t = s.v"],
+        answer: 0,
+        explain: "Tốc độ bằng quãng đường đi được chia cho thời gian đi hết quãng đường đó: v = s/t."
+      },
+      {
+        id: 10,
+        question: "Trong các công thức biểu diễn mối quan hệ giữa s, v, t sau đây công thức nào đúng.",
+        options: ["s = v/t", "t = v/s", "t = s/v", "s = t/v"],
+        answer: 2,
+        explain: "Từ v = s/t suy ra thời gian t = s/v."
+      },
+      {
+        id: 11,
+        question: "Trong các công thức biểu diễn mối quan hệ giữa s, v, t sau đây công thức nào đúng.",
+        options: ["s = v/t", "t = v/s", "v = s.t", "s = t.v"],
+        answer: 3,
+        explain: "Từ v = s/t suy ra quãng đường s = v.t = t.v."
+      },
+      {
+        id: 12,
+        question: "Một xe đạp đi với tốc độ 14 km/h. Con số đó cho ta biết điều gì?",
+        options: [
+          "Thời gian đi của xe đạp.",
+          "Quãng đường đi của xe đạp.",
+          "Xe đạp đi 1 giờ được 14 km.",
+          "Mỗi km xe đạp đi trong 14 giờ."
+        ],
+        answer: 2,
+        explain: "Tốc độ 14 km/h cho biết trong mỗi giờ (1 giờ), xe đạp đi được quãng đường 14 km."
+      },
+      {
+        id: 13,
+        question: "Một xe lửa chuyển động với tốc độ trung bình là 40 km/h từ nhà ga A đến nhà ga B hết 1h15phút. Quãng đường từ ga A đến ga B là",
+        options: ["40 km.", "50 km.", "60 km.", "90 km."],
+        answer: 1,
+        explain: "Đổi t = 1h15phút = 1,25 giờ. Quãng đường s = v × t = 40 × 1,25 = 50 km."
+      },
+      {
+        id: 14,
+        question: "Một vật chuyển động trong thời gian 1 giờ 30 phút đi được quãng đường dài 81000 m. Tính vận tốc trung bình của vật này?",
+        options: ["10 km/h", "15 km/h", "54 km/h", "54 m/s"],
+        answer: 2,
+        explain: "Đổi s = 81000 m = 81 km; t = 1 giờ 30 phút = 1,5 giờ. Vận tốc v = 81 / 1,5 = 54 km/h."
+      },
+      {
+        id: 15,
+        question: "Một người đi bộ từ nhà ra công viên dài 7,2 km trong thời gian 30 phút. Tốc độ của người đó là",
+        options: ["4 m/s", "6 m/s", "8 m/s", "10 m/s"],
+        answer: 0,
+        explain: "Đổi s = 7,2 km = 7200 m; t = 30 phút = 1800 s. Tốc độ v = 7200 / 1800 = 4 m/s."
+      },
+      {
+        id: 16,
+        question: "Một người đi bộ từ nhà ra công viên dài 7,2 km trong thời gian 1h. Tốc độ của người đó là",
+        options: ["2 m/s", "2,5 m/s", "5 m/s", "7,5 m/s"],
+        answer: 0,
+        explain: "Đổi s = 7,2 km = 7200 m; t = 1h = 3600 s. Tốc độ v = 7200 / 3600 = 2 m/s."
+      },
+      {
+        id: 17,
+        question: "Một người đi bộ từ nhà ra công viên dài 9 km trong thời gian 1h. Tốc độ của người đó là",
+        options: ["2 m/s", "2,5 m/s", "5 m/s", "7,5 m/s"],
+        answer: 1,
+        explain: "Đổi s = 9 km = 9000 m; t = 1h = 3600 s. Tốc độ v = 9000 / 3600 = 2,5 m/s."
+      },
+      {
+        id: 18,
+        question: "Một vật đi được 0,24 km trong thời gian 1 phút thì tốc độ của vật là :",
+        options: ["4 m/s", "3 m/s", "2 m/s", "1,2 m/s"],
+        answer: 0,
+        explain: "Đổi s = 0,24 km = 240 m; t = 1 phút = 60 s. Tốc độ v = 240 / 60 = 4 m/s."
+      },
+      {
+        id: 19,
+        question: "Một học sinh chạy cự ly 600 m mất 3 phút 20 giây. Tốc độ trung bình của học sinh này là :",
+        options: ["3 km/h", "10 km/h", "4 m/s", "3 m/s"],
+        answer: 3,
+        explain: "Đổi t = 3 phút 20 giây = 200 s. Tốc độ v = 600 / 200 = 3 m/s."
+      },
+      {
+        id: 20,
+        question: "Hoa xuất phát từ nhà lúc 8 giờ bằng xe đạp, giả sử Hoa đạp xe đều với tốc độ 15 km/h. Hỏi lúc mấy giờ thì Hoa tới cửa hàng sách cách nhà 6 km?",
+        options: ["12 phút", "8 giờ 12 phút", "8 giờ 24 phút", "24 phút"],
+        answer: 2,
+        explain: "Thời gian đi: t = s / v = 6 / 15 = 0,4 giờ = 24 phút. Xuất phát lúc 8 giờ nên tới nơi lúc 8 giờ 24 phút."
+      },
+      {
+        id: 21,
+        question: "Một xe lửa chuyển động với tốc độ trung bình là 40 km/h từ nhà ga A đến nhà ga B hết 2h45 phút. Quãng đường từ ga A đến ga B là",
+        options: ["70 km.", "90 km.", "110 km.", "140 km."],
+        answer: 2,
+        explain: "Đổi t = 2h45 phút = 2,75 giờ. Quãng đường s = 40 × 2,75 = 110 km."
+      },
+      {
+        id: 22,
+        question: "Một vật đi được 0,12 km trong thời gian 1 phút thì tốc độ của vật là",
+        options: ["4 m/s", "3 m/s", "2 m/s", "1,2 m/s"],
+        answer: 2,
+        explain: "Đổi s = 0,12 km = 120 m; t = 1 phút = 60 s. Tốc độ v = 120 / 60 = 2 m/s."
+      },
+      {
+        id: 23,
+        question: "Một xe oto chở hành khách chuyển động đều trên đoạn đường 72 km với tốc độ 36 km/h. Thời gian đi hết quãng đường đó của xe là",
+        options: ["2/3 h", "90 phút", "120 phút", "180 phút"],
+        answer: 2,
+        explain: "Thời gian t = s / v = 72 / 36 = 2 giờ = 120 phút."
+      },
+      {
+        id: 24,
+        question: "Một người đi xe máy với vận tốc 12 m/s trong thời gian 10 phút. Quãng đường người đó đi được là:",
+        options: ["240 m.", "2400 m.", "14,4 km.", "7,2 km."],
+        answer: 3,
+        explain: "Đổi t = 10 phút = 600 s. Quãng đường s = 12 × 600 = 7200 m = 7,2 km."
+      },
+      {
+        id: 25,
+        question: "Một vật chuyển động thẳng đều với vận tốc 5 m/s. Quãng đường để vật chuyển động trong thời gian 2 phút là:",
+        options: ["60 m", "600 m", "10 m", "10 km"],
+        answer: 1,
+        explain: "Đổi t = 2 phút = 120 s. Quãng đường s = 5 × 120 = 600 m."
+      },
+      {
+        id: 26,
+        question: "Một người đi xe đạp trong 40 phút với vận tốc là 12 km/h. Quãng đường đi được là :",
+        options: ["12 km", "18 km", "3,3 km", "8 km"],
+        answer: 3,
+        explain: "Đổi t = 40 phút = 2/3 giờ. Quãng đường s = 12 × (2/3) = 8 km."
+      },
+      {
+        id: 27,
+        question: "Một học sinh đi bộ trên đoạn đường đầu dài 2 km mất 0,5 h và đoạn đường sau đi 1 h được 3,25 km. Tốc độ trung bình trên cả đoạn đường là:",
+        options: ["3 km/h", "3,5 km/h", "2,6 km/h", "2 km/h"],
+        answer: 1,
+        explain: "Tổng quãng đường s = 2 + 3,25 = 5,25 km. Tổng thời gian t = 0,5 + 1 = 1,5 h. Tốc độ trung bình v_tb = 5,25 / 1,5 = 3,5 km/h."
+      },
+      {
+        id: 28,
+        question: "Một xe moto đi trên đoạn đường thứ nhất dài 2 km với tốc độ 36 km/h, trên đoạn đường thứ hai dài 9 km với tốc độ 15 m/s và tiếp đến đoạn đường thứ ba dài 5 km với tốc độ 45 km/h. Tốc độ trung bình của moto trên toàn bộ quãng đường là",
+        options: ["21 km/h", "45 km/h", "37 km/h", "48 km/h"],
+        answer: 3,
+        explain: "t₁ = 2/36 = 1/18 h; v₂ = 15 m/s = 54 km/h ⇒ t₂ = 9/54 = 1/6 h; t₃ = 5/45 = 1/9 h. Tổng s = 2 + 9 + 5 = 16 km; Tổng t = 1/18 + 1/6 + 1/9 = 6/18 = 1/3 h. Vậy v_tb = 16 / (1/3) = 48 km/h."
+      },
+      {
+        id: 29,
+        question: "Thiết bị bắn tốc độ dùng để :",
+        options: [
+          "đo thời gian chuyển động của phương tiện giao thông.",
+          "kiểm tra hành trình di chuyển của phương tiện giao thông.",
+          "đo quãng đường chuyển động của phương tiện giao thông.",
+          "kiểm tra tốc độ của phương tiện giao thông trên đường bộ."
+        ],
+        answer: 3,
+        explain: "Thiết bị bắn tốc độ được cảnh sát giao thông sử dụng để kiểm tra tốc độ của các phương tiện giao thông trên đường bộ."
+      },
+      {
+        id: 30,
+        question: "Thiết bị bắn tốc độ sử dụng trong giao thông gồm :",
+        options: [
+          "Camera và máy tính.",
+          "Thước và máy tính.",
+          "Đồng hồ và máy tính.",
+          "Camera và đồng hồ."
+        ],
+        answer: 0,
+        explain: "Thiết bị bắn tốc độ gồm camera (ghi hình biển số và thời điểm xe đi qua hai vạch mốc) và máy tính nhỏ (tính tốc độ của xe)."
+      }
+    ];
+
+    const LETTERS = ["A", "B", "C", "D"];
+
+    let state = {
+      mode: "practice", // "practice" | "exam"
+      examSubmitted: false,
+      questions: ORIGINAL_QUESTIONS.map(q => ({ ...q })),
+      answers: {} // { [q.id]: selectedIndex }
+    };
+
+    const el = {
+      list: document.getElementById("question-list"),
+      palette: document.getElementById("palette-grid"),
+      statProgress: document.getElementById("stat-progress"),
+      statCorrect: document.getElementById("stat-correct"),
+      statWrong: document.getElementById("stat-wrong"),
+      statScore: document.getElementById("stat-score"),
+      progressBar: document.getElementById("progress-bar"),
+      btnPractice: document.getElementById("btn-mode-practice"),
+      btnExam: document.getElementById("btn-mode-exam"),
+      btnSubmit: document.getElementById("btn-submit-exam"),
+      btnRetryWrong: document.getElementById("btn-retry-wrong"),
+      btnShuffle: document.getElementById("btn-shuffle"),
+      btnReset: document.getElementById("btn-reset"),
+      resultBanner: document.getElementById("result-banner"),
+      resultTitle: document.getElementById("result-title"),
+      resultDesc: document.getElementById("result-desc"),
+      theoryToggle: document.getElementById("theory-toggle"),
+      theoryBody: document.getElementById("theory-body"),
+      theoryArrow: document.getElementById("theory-arrow")
+    };
+
+    function isRevealed(qId) {
+      if (state.mode === "practice") {
+        return state.answers[qId] !== undefined;
+      }
+      return state.examSubmitted;
+    }
+
+    function updateStats() {
+      const total = state.questions.length;
+      let answeredCount = 0;
+      let correctCount = 0;
+      let wrongCount = 0;
+
+      state.questions.forEach(q => {
+        const sel = state.answers[q.id];
+        if (sel !== undefined) {
+          answeredCount++;
+          if (isRevealed(q.id)) {
+            if (sel === q.answer) correctCount++;
+            else wrongCount++;
+          }
+        } else if (state.mode === "exam" && state.examSubmitted) {
+          wrongCount++;
+        }
+      });
+
+      const score = total > 0 ? ((correctCount / total) * 10).toFixed(1) : "0.0";
+      el.statProgress.textContent = `Đã làm: ${answeredCount}/${total}`;
+      el.statCorrect.textContent = `Đúng: ${correctCount}`;
+      el.statWrong.textContent = `Sai: ${wrongCount}`;
+      el.statScore.textContent = `Điểm: ${score}`;
+
+      const pct = total > 0 ? Math.round((answeredCount / total) * 100) : 0;
+      el.progressBar.style.width = `${pct}%`;
+
+      el.btnRetryWrong.style.display = wrongCount > 0 ? "inline-block" : "none";
+      el.btnSubmit.style.display =
+        state.mode === "exam" && !state.examSubmitted ? "inline-block" : "none";
+
+      if (state.mode === "exam" && state.examSubmitted) {
+        el.resultBanner.classList.add("show");
+        el.resultTitle.textContent = `Kết quả thi thử: ${correctCount}/${total} câu đúng (${score} / 10 điểm)`;
+        el.resultDesc.textContent =
+          wrongCount === 0
+            ? "Xuất sắc! Bạn đã trả lời đúng tất cả các câu hỏi."
+            : `Còn ${wrongCount} câu chưa đúng hoặc bỏ trống. Bạn có thể bấm "Làm lại câu sai" để ôn kỹ hơn.`;
+      } else {
+        el.resultBanner.classList.remove("show");
+      }
+    }
+
+    function renderPalette() {
+      el.palette.innerHTML = "";
+      state.questions.forEach((q, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "pal-item";
+        btn.textContent = q.id;
+        btn.title = `Câu ${q.id}`;
+
+        const sel = state.answers[q.id];
+        const revealed = isRevealed(q.id);
+
+        if (revealed) {
+          if (sel === q.answer) btn.classList.add("correct");
+          else btn.classList.add("wrong");
+        } else if (sel !== undefined) {
+          btn.classList.add("answered");
+        }
+
+        btn.addEventListener("click", () => {
+          const target = document.getElementById(`q-card-${q.id}`);
+          if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+        el.palette.appendChild(btn);
+      });
+    }
+
+    function renderQuestions() {
+      el.list.innerHTML = "";
+      state.questions.forEach((q, idx) => {
+        const card = document.createElement("article");
+        card.className = "card q-card";
+        card.id = `q-card-${q.id}`;
+
+        const sel = state.answers[q.id];
+        const revealed = isRevealed(q.id);
+
+        const header = document.createElement("div");
+        header.className = "q-header";
+
+        const qText = document.createElement("div");
+        qText.className = "q-text";
+        qText.innerHTML = `<span class="q-num">Câu ${q.id}:</span> ${escapeHtml(q.question)}`;
+
+        const status = document.createElement("span");
+        status.className = "q-status";
+        if (revealed) {
+          if (sel === q.answer) {
+            status.classList.add("correct");
+            status.textContent = "✓ Đúng";
+          } else {
+            status.classList.add("wrong");
+            status.textContent = sel === undefined ? "✕ Chưa chọn" : "✕ Sai";
+          }
+        }
+
+        header.appendChild(qText);
+        header.appendChild(status);
+        card.appendChild(header);
+
+        const optGrid = document.createElement("div");
+        optGrid.className = "options-grid";
+
+        q.options.forEach((optText, oIdx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "option-btn";
+
+          if (revealed) {
+            btn.disabled = true;
+            if (oIdx === q.answer) {
+              btn.classList.add("correct");
+            } else if (sel === oIdx) {
+              btn.classList.add("wrong");
+            }
+          } else if (sel === oIdx) {
+            btn.classList.add("selected");
+          }
+
+          btn.innerHTML = `<span class="opt-letter">${LETTERS[oIdx]}</span><span>${escapeHtml(optText)}</span>`;
+          btn.addEventListener("click", () => selectAnswer(q.id, oIdx));
+          optGrid.appendChild(btn);
+        });
+
+        card.appendChild(optGrid);
+
+        const exp = document.createElement("div");
+        exp.className = "explanation" + (revealed ? " show" : "");
+        exp.innerHTML = `<strong>Đáp án đúng: ${LETTERS[q.answer]}.</strong> ${escapeHtml(q.explain)}`;
+        card.appendChild(exp);
+
+        el.list.appendChild(card);
+      });
+
+      renderPalette();
+      updateStats();
+    }
+
+    function selectAnswer(qId, optionIndex) {
+      if (isRevealed(qId)) return;
+      state.answers[qId] = optionIndex;
+      renderQuestions();
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function setMode(newMode) {
+      state.mode = newMode;
+      state.examSubmitted = false;
+      state.answers = {};
+      el.btnPractice.classList.toggle("active-mode", newMode === "practice");
+      el.btnExam.classList.toggle("active-mode", newMode === "exam");
+      renderQuestions();
+    }
+
+    el.btnPractice.addEventListener("click", () => setMode("practice"));
+    el.btnExam.addEventListener("click", () => setMode("exam"));
+
+    el.btnSubmit.addEventListener("click", () => {
+      state.examSubmitted = true;
+      renderQuestions();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    el.btnRetryWrong.addEventListener("click", () => {
+      const wrongQuestions = state.questions.filter(q => {
+        const sel = state.answers[q.id];
+        return isRevealed(q.id) && sel !== q.answer;
+      });
+      if (wrongQuestions.length === 0) return;
+      state.questions = wrongQuestions;
+      state.answers = {};
+      state.examSubmitted = false;
+      renderQuestions();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    el.btnShuffle.addEventListener("click", () => {
+      const arr = [...state.questions];
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      state.questions = arr;
+      state.answers = {};
+      state.examSubmitted = false;
+      renderQuestions();
+    });
+
+    el.btnReset.addEventListener("click", () => {
+      state.questions = ORIGINAL_QUESTIONS.map(q => ({ ...q }));
+      state.answers = {};
+      state.examSubmitted = false;
+      renderQuestions();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    el.theoryToggle.addEventListener("click", () => {
+      const hidden = el.theoryBody.classList.toggle("hidden");
+      el.theoryToggle.setAttribute("aria-expanded", String(!hidden));
+      el.theoryArrow.textContent = hidden ? "▼ Mở rộng" : "▲ Thu gọn";
+    });
+
+    renderQuestions();
+  </script>
+</body>
+</html>
