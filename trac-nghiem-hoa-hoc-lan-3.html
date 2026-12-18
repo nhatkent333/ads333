@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn Tập KHTN 7 - KTTX Lần 3 (Bảng Tuần Hoàn Các Nguyên Tố Hóa Học)</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --success-border: #86efac;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --danger-border: #fca5a5;
+      --warning: #d97706;
+      --warning-bg: #fef3c7;
+      --bg-page: #f1f5f9;
+      --bg-card: #ffffff;
+      --text-main: #0f172a;
+      --text-sub: #334155;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.55;
+      padding: 18px 12px 72px;
+    }
+
+    .container {
+      max-width: 880px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+
+    .quiz-header {
+      padding: 20px 22px;
+      margin-bottom: 16px;
+      position: sticky;
+      top: 10px;
+      z-index: 50;
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .quiz-title {
+      margin: 0 0 4px;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .quiz-subtitle {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .stats-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      color: var(--text-sub);
+    }
+
+    .badge.score {
+      background: var(--primary-soft);
+      border-color: #bfdbfe;
+      color: var(--primary);
+    }
+
+    .badge.correct {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+      color: var(--success);
+    }
+
+    .badge.wrong {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+      color: var(--danger);
+    }
+
+    .progress-wrap {
+      width: 100%;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #3b82f6, #16a34a);
+      transition: width 0.25s ease;
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--text-sub);
+      font-size: 0.86rem;
+      font-weight: 600;
+      padding: 7px 13px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: #f8fafc;
+      border-color: #cbd5e1;
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-success {
+      background: var(--success);
+      border-color: var(--success);
+      color: #ffffff;
+    }
+
+    .btn-success:hover:not(:disabled) {
+      background: #15803d;
+    }
+
+    .btn-warning {
+      background: var(--warning-bg);
+      border-color: #fcd34d;
+      color: #92400e;
+    }
+
+    .btn.active-mode {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .theory-card {
+      padding: 16px 20px;
+      margin-bottom: 16px;
+    }
+
+    .theory-toggle {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: none;
+      border: none;
+      padding: 0;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-main);
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .theory-body {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 0.93rem;
+      color: var(--text-sub);
+    }
+
+    .theory-body.hidden {
+      display: none;
+    }
+
+    .theory-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+
+    .theory-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+
+    .theory-box h3 {
+      margin: 0 0 8px;
+      font-size: 0.96rem;
+      color: var(--primary);
+    }
+
+    .theory-box ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    .theory-box li {
+      margin-bottom: 5px;
+    }
+
+    .pill {
+      display: inline-block;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 1px 6px;
+      font-weight: 700;
+      color: #0f172a;
+      font-size: 0.86rem;
+    }
+
+    .palette-card {
+      padding: 14px 18px;
+      margin-bottom: 16px;
+    }
+
+    .palette-title {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(36px, 1fr));
+      gap: 6px;
+    }
+
+    .pal-item {
+      height: 34px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--text-sub);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+
+    .pal-item:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .pal-item.answered {
+      background: var(--primary-soft);
+      border-color: #93c5fd;
+      color: var(--primary);
+    }
+
+    .pal-item.correct {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+      color: var(--success);
+    }
+
+    .pal-item.wrong {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+      color: var(--danger);
+    }
+
+    .result-banner {
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      border-left: 5px solid var(--primary);
+      display: none;
+    }
+
+    .result-banner.show {
+      display: block;
+    }
+
+    .result-banner h2 {
+      margin: 0 0 6px;
+      font-size: 1.15rem;
+    }
+
+    .result-banner p {
+      margin: 0;
+      color: var(--text-sub);
+      font-size: 0.94rem;
+    }
+
+    .question-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .q-card {
+      padding: 18px 20px;
+      scroll-margin-top: 170px;
+    }
+
+    .q-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .q-text {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .q-num {
+      color: var(--primary);
+      font-weight: 700;
+      margin-right: 4px;
+    }
+
+    .q-status {
+      flex-shrink: 0;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      display: none;
+    }
+
+    .q-status.correct {
+      display: inline-block;
+      background: var(--success-bg);
+      color: var(--success);
+    }
+
+    .q-status.wrong {
+      display: inline-block;
+      background: var(--danger-bg);
+      color: var(--danger);
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 9px;
+    }
+
+    .option-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      width: 100%;
+      text-align: left;
+      padding: 11px 13px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: #ffffff;
+      color: var(--text-main);
+      font-size: 0.94rem;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: #93c5fd;
+      background: #f8fafc;
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .opt-letter {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: #f1f5f9;
+      color: var(--text-sub);
+      font-weight: 700;
+      font-size: 0.84rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .option-btn.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .option-btn.selected .opt-letter {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .option-btn.correct {
+      border-color: var(--success);
+      background: var(--success-bg);
+    }
+
+    .option-btn.correct .opt-letter {
+      background: var(--success);
+      color: #ffffff;
+    }
+
+    .option-btn.wrong {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+    }
+
+    .option-btn.wrong .opt-letter {
+      background: var(--danger);
+      color: #ffffff;
+    }
+
+    .explanation {
+      margin-top: 12px;
+      padding: 10px 13px;
+      border-radius: 9px;
+      background: #f8fafc;
+      border-left: 3.5px solid var(--primary);
+      font-size: 0.89rem;
+      color: var(--text-sub);
+      display: none;
+    }
+
+    .explanation.show {
+      display: block;
+    }
+
+    .explanation strong {
+      color: var(--text-main);
+    }
+
+    @media (max-width: 600px) {
+      .quiz-header {
+        position: static;
+        padding: 16px;
+      }
+      .q-card {
+        padding: 15px;
+      }
+      .options-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="card quiz-header">
+      <div class="header-top">
+        <div>
+          <h1 class="quiz-title">Đề Cương Ôn Tập KTTX KHTN 7 (Lần 3 · 2026–2027)</h1>
+          <p class="quiz-subtitle">Bảng tuần hoàn các nguyên tố hóa học (28 câu trắc nghiệm)</p>
+        </div>
+        <div class="stats-row">
+          <span class="badge" id="stat-progress">Đã làm: 0/28</span>
+          <span class="badge correct" id="stat-correct">Đúng: 0</span>
+          <span class="badge wrong" id="stat-wrong">Sai: 0</span>
+          <span class="badge score" id="stat-score">Điểm: 0.0</span>
+        </div>
+      </div>
+
+      <div class="progress-wrap">
+        <div class="progress-bar" id="progress-bar"></div>
+      </div>
+
+      <div class="controls-row">
+        <div class="btn-group">
+          <button class="btn active-mode" id="btn-mode-practice" type="button">Ôn luyện (Chấm ngay)</button>
+          <button class="btn" id="btn-mode-exam" type="button">Thi thử (Nộp bài)</button>
+          <button class="btn btn-success" id="btn-submit-exam" type="button" style="display: none;">Nộp bài</button>
+        </div>
+        <div class="btn-group">
+          <button class="btn btn-warning" id="btn-retry-wrong" type="button" style="display: none;">Làm lại câu sai</button>
+          <button class="btn" id="btn-shuffle" type="button">Trộn câu hỏi</button>
+          <button class="btn" id="btn-reset" type="button">Làm lại từ đầu</button>
+        </div>
+      </div>
+    </header>
+
+    <section class="card theory-card">
+      <button class="theory-toggle" id="theory-toggle" type="button" aria-expanded="false">
+        <span>🧪 Kiến thức trọng tâm: Bảng tuần hoàn các nguyên tố hóa học</span>
+        <span id="theory-arrow">▼ Mở rộng</span>
+      </button>
+      <div class="theory-body hidden" id="theory-body">
+        <div class="theory-grid">
+          <div class="theory-box">
+            <h3>Nguyên tắc &amp; Cấu tạo bảng tuần hoàn</h3>
+            <ul>
+              <li><strong>Nguyên tắc sắp xếp:</strong> Theo chiều tăng dần <em>điện tích hạt nhân</em> nguyên tử.</li>
+              <li><strong>Cấu tạo:</strong> Gồm <span class="pill">7 chu kì</span> (3 chu kì nhỏ: 1, 2, 3 và 4 chu kì lớn: 4, 5, 6, 7), <span class="pill">8 nhóm A</span> và <span class="pill">8 nhóm B</span>.</li>
+              <li><strong>Ô nguyên tố:</strong> Cho biết 4 thông tin: <em>số hiệu nguyên tử</em>, <em>kí hiệu hóa học</em>, <em>tên nguyên tố</em>, <em>khối lượng nguyên tử</em>.</li>
+              <li><strong>Số đơn vị điện tích hạt nhân</strong> = số hiệu nguyên tử = số hạt proton.</li>
+            </ul>
+          </div>
+          <div class="theory-box">
+            <h3>Chu kì &amp; Nhóm</h3>
+            <ul>
+              <li><strong>Chu kì:</strong> Tập hợp các nguyên tố có cùng <span class="pill">số lớp electron</span>. Số thứ tự chu kì = số lớp electron. (Chu kì 1 có 2 nguyên tố; Chu kì 2 có 8 nguyên tố).</li>
+              <li><strong>Nhóm:</strong> Tập hợp các nguyên tố có tính chất hóa học tương tự nhau và có cùng <span class="pill">số electron lớp ngoài cùng</span>.</li>
+              <li><strong>Số thứ tự nhóm A</strong> = số electron lớp ngoài cùng (tăng từ 1 đến 8).</li>
+              <li><strong>Quy luật:</strong> Trong một nhóm từ trên xuống, số lớp electron và điện tích hạt nhân tăng dần.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card result-banner" id="result-banner">
+      <h2 id="result-title">Kết quả làm bài</h2>
+      <p id="result-desc"></p>
+    </section>
+
+    <section class="card palette-card">
+      <div class="palette-title">Danh sách câu hỏi (bấm để nhảy nhanh)</div>
+      <div class="palette-grid" id="palette-grid"></div>
+    </section>
+
+    <main class="question-list" id="question-list"></main>
+  </div>
+
+  <script>
+    const ORIGINAL_QUESTIONS = [
+      {
+        id: 1,
+        question: "Phát biểu nào sau đây là đúng?",
+        options: [
+          "Bảng tuần hoàn gồm 116 nguyên tố hóa học",
+          "Bảng tuần hoàn gồm 6 chu kỳ",
+          "bảng tuần hoàn gồm 8 nhóm A và 8 nhóm B",
+          "Các nguyên tố trong bảng tuần hoàn được xếp theo chiều tăng dần khối lượng nguyên tử"
+        ],
+        answer: 2,
+        explain: "Bảng tuần hoàn hiện đại gồm 118 nguyên tố, 7 chu kì, 8 nhóm A và 8 nhóm B, được sắp xếp theo chiều tăng dần điện tích hạt nhân."
+      },
+      {
+        id: 2,
+        question: "Trong bảng tuần hoàn các nguyên tố hóa học có bao nhiêu chu kỳ?",
+        options: ["1 chu kỳ", "3 chu kỳ", "5 chu kỳ", "7 chu kỳ"],
+        answer: 3,
+        explain: "Bảng tuần hoàn các nguyên tố hóa học gồm 7 chu kỳ (từ chu kỳ 1 đến chu kỳ 7)."
+      },
+      {
+        id: 3,
+        question: "Nguyên tố nào sau đây thuộc nhóm IA trong bảng tuần hoàn các nguyên tố hóa học?",
+        options: ["Li", "Al", "N", "Cl"],
+        answer: 0,
+        explain: "Li (Lithium) có 1 electron lớp ngoài cùng nên thuộc nhóm IA. (Al thuộc IIIA, N thuộc VA, Cl thuộc VIIA)."
+      },
+      {
+        id: 4,
+        question: "Ô nguyên tố cho biết thông tin gì về nguyên tố hóa học",
+        options: [
+          "Số hạt neutron, kí hiệu hóa học, tên nguyên tố và khối lượng hạt nhân.",
+          "Số hiệu nguyên tử, kí hiệu hóa học, tên nguyên tố và khối lượng electron.",
+          "Số hạt neutron, kí hiệu hóa học, tên nguyên tố và khối lượng nguyên tử.",
+          "Số hiệu nguyên tử, kí hiệu hóa học, tên nguyên tố và khối lượng nguyên tử."
+        ],
+        answer: 3,
+        explain: "Mỗi ô nguyên tố cho biết 4 thông tin: số hiệu nguyên tử, kí hiệu hóa học, tên nguyên tố và khối lượng nguyên tử."
+      },
+      {
+        id: 5,
+        question: "Nguyên tố magnesium (Mg) có 3 lớp electron trong nguyên tử, nguyên tố Mg thuộc chu kỳ nào?",
+        options: ["Chu kỳ 1", "Chu kỳ 2", "Chu kỳ 3", "Chu kỳ 4"],
+        answer: 2,
+        explain: "Số thứ tự chu kỳ bằng số lớp electron của nguyên tử. Mg có 3 lớp electron nên thuộc chu kỳ 3."
+      },
+      {
+        id: 6,
+        question: "Nguyên tố Oxygen (O) có 6 electron ở lớp ngoài cùng, nguyên tố O thuộc nhóm nào?",
+        options: ["Nhóm IVA", "Nhóm IIIA", "Nhóm IIA", "Nhóm VIA"],
+        answer: 3,
+        explain: "Số thứ tự nhóm A bằng số electron lớp ngoài cùng. O có 6 electron lớp ngoài cùng nên thuộc nhóm VIA."
+      },
+      {
+        id: 7,
+        question: "Số thứ tự của nhóm A trong bảng tuần hoàn các nguyên tố hóa học cho ta biết",
+        options: [
+          "Số lớp electron trong nguyên tử",
+          "Số điện tích hạt nhân của nguyên tử",
+          "Số electron lớp ngoài cùng của nguyên tử",
+          "Số hạt proton trong hạt nhân nguyên tử"
+        ],
+        answer: 2,
+        explain: "Số thứ tự của nhóm A bằng số electron ở lớp ngoài cùng của nguyên tử nguyên tố thuộc nhóm đó."
+      },
+      {
+        id: 8,
+        question: "Số đơn vị điện tích hạt nhân của nguyên tử có giá trị bằng...",
+        options: [
+          "số hạt proton trong hạt nhân",
+          "số hạt neutron trong hạt nhân",
+          "số hạt nhân trong nguyên tử",
+          "tổng số hạt mang điện trong nguyên tử"
+        ],
+        answer: 0,
+        explain: "Số đơn vị điện tích hạt nhân (Z) bằng số hạt proton trong hạt nhân nguyên tử."
+      },
+      {
+        id: 9,
+        question: "Trong bảng tuần hoàn các nguyên tố hóa học có bao nhiêu chu kì lớn? Nhỏ?",
+        options: [
+          "3 chu kì lớn, 4 chu kì nhỏ",
+          "3 chu kì lớn, 4 chu kì nhỏ",
+          "5 chu kì lớn, 2 chu kì nhỏ",
+          "4 chu kì lớn, 3 chu kì nhỏ"
+        ],
+        answer: 3,
+        explain: "Bảng tuần hoàn có 3 chu kì nhỏ (chu kì 1, 2, 3) và 4 chu kì lớn (chu kì 4, 5, 6, 7)."
+      },
+      {
+        id: 10,
+        question: "Nhóm là tập hợp các nguyên tố hóa học có cùng....... của nguyên tử các nguyên tố trong nhóm đó.",
+        options: [
+          "Số eletron trong hạt nhân",
+          "Số neutron trong hạt nhân",
+          "Số electron lớp ngoài cùng",
+          "Số lớp electron trong hạt nhân"
+        ],
+        answer: 2,
+        explain: "Các nguyên tố trong cùng một nhóm A có cùng số electron lớp ngoài cùng, do đó có tính chất hóa học tương tự nhau."
+      },
+      {
+        id: 11,
+        question: "Nguyên tố potassium (K) có 4 lớp electron trong nguyên tử, nguyên tố K thuộc chu kì nào?",
+        options: ["Chu kì 2", "Chu kì 3", "Chu kì 4", "Chu kì 5"],
+        answer: 2,
+        explain: "K có 4 lớp electron nên thuộc chu kì 4."
+      },
+      {
+        id: 12,
+        question: "Nguyên tố nitrogen (N) có 2 lớp electron trong nguyên tử, nguyên tố N thuộc chu kì nào?",
+        options: ["Chu kì 1", "Chu kì 3", "Chu kì 2", "Chu kì 4"],
+        answer: 2,
+        explain: "N có 2 lớp electron nên thuộc chu kì 2."
+      },
+      {
+        id: 13,
+        question: "Trong bảng tuần hoàn các nguyên tố hóa học có bao nhiêu nhóm A?",
+        options: ["2 nhóm", "4 nhóm", "6 nhóm", "8 nhóm"],
+        answer: 3,
+        explain: "Bảng tuần hoàn có 8 nhóm A (IA, IIA, IIIA, IVA, VA, VIA, VIIA, VIIIA)."
+      },
+      {
+        id: 14,
+        question: "Nguyên tố phosphorus (P) có 5 electron lớp ngoài cùng, nguyên tố P thuộc nhóm nào trong bảng tuần hoàn các nguyên tố hóa học?",
+        options: ["Nhóm IA", "Nhóm IIIA", "nhóm VA", "Nhóm VIIA"],
+        answer: 2,
+        explain: "P có 5 electron ở lớp ngoài cùng nên thuộc nhóm VA."
+      },
+      {
+        id: 15,
+        question: "Biết nguyên tố X có khối lượng nguyên tử bằng 2 lần khối lượng nguyên tử của oxygen. X là nguyên tố nào sau đây? (Cho biết: O: 16; Ca: 40; Na: 23; S: 32; Mg: 24)",
+        options: ["Ca", "S", "Na", "Mg"],
+        answer: 1,
+        explain: "Khối lượng nguyên tử của X = 2 × 16 = 32 amu, ứng với nguyên tố Sulfur (S)."
+      },
+      {
+        id: 16,
+        question: "Biết nguyên tố Y có khối lượng nguyên tử bằng 2 lần khối lượng nguyên tử của carbon. Y là nguyên tố nào sau đây? (Cho biết: C: 12; Ca: 40; Al: 27; Si: 28; Mg: 24)",
+        options: ["Ca", "Si", "Al", "Mg"],
+        answer: 3,
+        explain: "Khối lượng nguyên tử của Y = 2 × 12 = 24 amu, ứng với nguyên tố Magnesium (Mg)."
+      },
+      {
+        id: 17,
+        question: "Nguyên tắc sắp xếp các nguyên tố trong bảng tuần hoàn?",
+        options: [
+          "Theo chiều tăng dần nguyên tử khối",
+          "Theo chiều tăng dần điện tích hạt nhân của nguyên tử",
+          "Theo chiều tăng dần tính dẫn nhiệt, dẫn điện trong đơn chất",
+          "Theo chiều tăng dần mức độ hoạt động hóa học của các hợp chất"
+        ],
+        answer: 1,
+        explain: "Các nguyên tố hóa học trong bảng tuần hoàn được sắp xếp theo chiều tăng dần điện tích hạt nhân của nguyên tử."
+      },
+      {
+        id: 18,
+        question: "Cấu tạo bảng tuần hoàn gồm:",
+        options: [
+          "Tám chu kì, bảy nhóm A, bảy nhóm B",
+          "Bảy chu kì, tám nhóm A, mười nhóm B",
+          "Bảy chu kì, tám nhóm A, tám nhóm B",
+          "Các ô nguyên tố được xếp theo thứ tự chữ cái a,b,c,..."
+        ],
+        answer: 2,
+        explain: "Bảng tuần hoàn gồm các ô nguyên tố xếp thành 7 chu kì, 8 nhóm A và 8 nhóm B."
+      },
+      {
+        id: 19,
+        question: "Chu kì là dãy gồm các nguyên tử của nguyên tố",
+        options: [
+          "Có cùng số lớp electron",
+          "Có cùng số electron",
+          "Có cùng số electron lớp ngoài cùng",
+          "Có cùng điện tích hạt nhân"
+        ],
+        answer: 0,
+        explain: "Chu kì là dãy các nguyên tố mà nguyên tử của chúng có cùng số lớp electron và được xếp theo chiều điện tích hạt nhân tăng dần."
+      },
+      {
+        id: 20,
+        question: "Các nguyên tố trong cùng một nhóm có đặc điểm gì?",
+        options: [
+          "Tính chất hóa học tương tự nhau",
+          "Cùng số electron lớp ngoài cùng",
+          "Số lớp electron khác nhau",
+          "Tất cả đều đúng"
+        ],
+        answer: 3,
+        explain: "Các nguyên tố trong cùng một nhóm A có cùng số electron lớp ngoài cùng, số lớp electron tăng dần từ trên xuống (khác nhau) và có tính chất hóa học tương tự nhau."
+      },
+      {
+        id: 21,
+        question: "Nhận định nào sau đây là đúng?",
+        options: [
+          "Trong một chu kì, đi từ trái sang phải, điện tích hạt nhân giảm dần.",
+          "Trong một phân nhóm, đi từ trên xuống, số electron lớp ngoài cùng tăng dần.",
+          "Trong một phân nhóm, đi từ trên xuống, điện tích hạt nhân tăng dần.",
+          "Trong một chu kì, đi từ trái sang phải, số lớp electron tăng dần."
+        ],
+        answer: 2,
+        explain: "Trong một nhóm, đi từ trên xuống dưới, số lớp electron tăng dần nên điện tích hạt nhân tăng dần."
+      },
+      {
+        id: 22,
+        question: "Nhận định nào sau đây sai?",
+        options: [
+          "Nguyên tố ở ô thứ 7 sẽ có số hiệu nguyên tử là 7.",
+          "Nguyên tố potassium có điện tích hạt nhân là +19 nên ở ô số 19.",
+          "Nguyên tố calcium ở chu kì 4 là do có 2 electron lớp ngoài cùng.",
+          "Nhóm khí hiếm có 8 electron ở lớp ngoài cùng, trừ helium."
+        ],
+        answer: 2,
+        explain: "Calcium (Ca) ở chu kì 4 là do có 4 lớp electron, còn 2 electron lớp ngoài cùng quyết định Ca thuộc nhóm IIA."
+      },
+      {
+        id: 23,
+        question: "Số nguyên tố thuộc chu kì 2 là",
+        options: ["2", "8", "18", "32"],
+        answer: 1,
+        explain: "Chu kì 2 gồm 8 nguyên tố (từ Li đến Ne)."
+      },
+      {
+        id: 24,
+        question: "Dãy các nguyên tố cùng chu kì là",
+        options: ["H, He, Li, Ne", "Li, B, O, F", "B, Al, Ca, Ba", "Be, Al, Si, P"],
+        answer: 1,
+        explain: "Li, B, O, F đều có 2 lớp electron nên cùng thuộc chu kì 2."
+      },
+      {
+        id: 25,
+        question: "Dãy các nguyên tử nguyên tố có tính chất hóa học tương tự nhau là",
+        options: ["H, Li, Na, K", "Li, Na, K, Rb", "Be, Mg, Zn, Cd", "He, Ne, F, O"],
+        answer: 1,
+        explain: "Li, Na, K, Rb đều là các kim loại kiềm thuộc nhóm IA nên có tính chất hóa học tương tự nhau."
+      },
+      {
+        id: 26,
+        question: "Nhóm A trong bảng tuần hoàn tăng từ 1 đến 8 là do",
+        options: [
+          "Số neutron trong hạt nhân nguyên tử",
+          "Khối lượng nguyên tử",
+          "Số lớp electron",
+          "Số electron lớp ngoài cùng"
+        ],
+        answer: 3,
+        explain: "Số thứ tự nhóm A bằng số electron ở lớp ngoài cùng (tăng từ 1 đến 8, tương ứng từ nhóm IA đến VIIIA)."
+      },
+      {
+        id: 27,
+        question: "Nguyên tố aluminium (Al) có 3 electron lớp ngoài cùng, nguyên tố Al thuộc nhóm nào trong bảng tuần hoàn các nguyên tố hóa học?",
+        options: ["Nhóm IA", "Nhóm IIIA", "Nhóm IIA", "Nhóm VIIA"],
+        answer: 1,
+        explain: "Al có 3 electron ở lớp ngoài cùng nên thuộc nhóm IIIA."
+      },
+      {
+        id: 28,
+        question: "Nguyên tố calcium (Ca) có 4 lớp electron trong nguyên tử, nguyên tố Ca thuộc chu kì nào?",
+        options: ["Chu kì 1", "Chu kì 2", "Chu kì 3", "Chu kì 4"],
+        answer: 3,
+        explain: "Ca có 4 lớp electron nên thuộc chu kì 4."
+      }
+    ];
+
+    const LETTERS = ["A", "B", "C", "D"];
+
+    let state = {
+      mode: "practice",
+      examSubmitted: false,
+      questions: ORIGINAL_QUESTIONS.map(q => ({ ...q })),
+      answers: {}
+    };
+
+    const el = {
+      list: document.getElementById("question-list"),
+      palette: document.getElementById("palette-grid"),
+      statProgress: document.getElementById("stat-progress"),
+      statCorrect: document.getElementById("stat-correct"),
+      statWrong: document.getElementById("stat-wrong"),
+      statScore: document.getElementById("stat-score"),
+      progressBar: document.getElementById("progress-bar"),
+      btnPractice: document.getElementById("btn-mode-practice"),
+      btnExam: document.getElementById("btn-mode-exam"),
+      btnSubmit: document.getElementById("btn-submit-exam"),
+      btnRetryWrong: document.getElementById("btn-retry-wrong"),
+      btnShuffle: document.getElementById("btn-shuffle"),
+      btnReset: document.getElementById("btn-reset"),
+      resultBanner: document.getElementById("result-banner"),
+      resultTitle: document.getElementById("result-title"),
+      resultDesc: document.getElementById("result-desc"),
+      theoryToggle: document.getElementById("theory-toggle"),
+      theoryBody: document.getElementById("theory-body"),
+      theoryArrow: document.getElementById("theory-arrow")
+    };
+
+    function isRevealed(qId) {
+      if (state.mode === "practice") {
+        return state.answers[qId] !== undefined;
+      }
+      return state.examSubmitted;
+    }
+
+    function updateStats() {
+      const total = state.questions.length;
+      let answeredCount = 0;
+      let correctCount = 0;
+      let wrongCount = 0;
+
+      state.questions.forEach(q => {
+        const sel = state.answers[q.id];
+        if (sel !== undefined) {
+          answeredCount++;
+          if (isRevealed(q.id)) {
+            if (sel === q.answer) correctCount++;
+            else wrongCount++;
+          }
+        } else if (state.mode === "exam" && state.examSubmitted) {
+          wrongCount++;
+        }
+      });
+
+      const score = total > 0 ? ((correctCount / total) * 10).toFixed(1) : "0.0";
+      el.statProgress.textContent = `Đã làm: ${answeredCount}/${total}`;
+      el.statCorrect.textContent = `Đúng: ${correctCount}`;
+      el.statWrong.textContent = `Sai: ${wrongCount}`;
+      el.statScore.textContent = `Điểm: ${score}`;
+
+      const pct = total > 0 ? Math.round((answeredCount / total) * 100) : 0;
+      el.progressBar.style.width = `${pct}%`;
+
+      el.btnRetryWrong.style.display = wrongCount > 0 ? "inline-block" : "none";
+      el.btnSubmit.style.display =
+        state.mode === "exam" && !state.examSubmitted ? "inline-block" : "none";
+
+      if (state.mode === "exam" && state.examSubmitted) {
+        el.resultBanner.classList.add("show");
+        el.resultTitle.textContent = `Kết quả thi thử: ${correctCount}/${total} câu đúng (${score} / 10 điểm)`;
+        el.resultDesc.textContent =
+          wrongCount === 0
+            ? "Xuất sắc! Bạn đã trả lời đúng tất cả các câu hỏi."
+            : `Còn ${wrongCount} câu chưa đúng hoặc bỏ trống. Bạn có thể bấm "Làm lại câu sai" để ôn kỹ hơn.`;
+      } else {
+        el.resultBanner.classList.remove("show");
+      }
+    }
+
+    function renderPalette() {
+      el.palette.innerHTML = "";
+      state.questions.forEach(q => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "pal-item";
+        btn.textContent = q.id;
+        btn.title = `Câu ${q.id}`;
+
+        const sel = state.answers[q.id];
+        const revealed = isRevealed(q.id);
+
+        if (revealed) {
+          if (sel === q.answer) btn.classList.add("correct");
+          else btn.classList.add("wrong");
+        } else if (sel !== undefined) {
+          btn.classList.add("answered");
+        }
+
+        btn.addEventListener("click", () => {
+          const target = document.getElementById(`q-card-${q.id}`);
+          if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+        el.palette.appendChild(btn);
+      });
+    }
+
+    function renderQuestions() {
+      el.list.innerHTML = "";
+      state.questions.forEach(q => {
+        const card = document.createElement("article");
+        card.className = "card q-card";
+        card.id = `q-card-${q.id}`;
+
+        const sel = state.answers[q.id];
+        const revealed = isRevealed(q.id);
+
+        const header = document.createElement("div");
+        header.className = "q-header";
+
+        const qText = document.createElement("div");
+        qText.className = "q-text";
+        qText.innerHTML = `<span class="q-num">Câu ${q.id}:</span> ${escapeHtml(q.question)}`;
+
+        const status = document.createElement("span");
+        status.className = "q-status";
+        if (revealed) {
+          if (sel === q.answer) {
+            status.classList.add("correct");
+            status.textContent = "✓ Đúng";
+          } else {
+            status.classList.add("wrong");
+            status.textContent = sel === undefined ? "✕ Chưa chọn" : "✕ Sai";
+          }
+        }
+
+        header.appendChild(qText);
+        header.appendChild(status);
+        card.appendChild(header);
+
+        const optGrid = document.createElement("div");
+        optGrid.className = "options-grid";
+
+        q.options.forEach((optText, oIdx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "option-btn";
+
+          if (revealed) {
+            btn.disabled = true;
+            if (oIdx === q.answer) {
+              btn.classList.add("correct");
+            } else if (sel === oIdx) {
+              btn.classList.add("wrong");
+            }
+          } else if (sel === oIdx) {
+            btn.classList.add("selected");
+          }
+
+          btn.innerHTML = `<span class="opt-letter">${LETTERS[oIdx]}</span><span>${escapeHtml(optText)}</span>`;
+          btn.addEventListener("click", () => selectAnswer(q.id, oIdx));
+          optGrid.appendChild(btn);
+        });
+
+        card.appendChild(optGrid);
+
+        const exp = document.createElement("div");
+        exp.className = "explanation" + (revealed ? " show" : "");
+        exp.innerHTML = `<strong>Đáp án đúng: ${LETTERS[q.answer]}.</strong> ${escapeHtml(q.explain)}`;
+        card.appendChild(exp);
+
+        el.list.appendChild(card);
+      });
+
+      renderPalette();
+      updateStats();
+    }
+
+    function selectAnswer(qId, optionIndex) {
+      if (isRevealed(qId)) return;
+      state.answers[qId] = optionIndex;
+      renderQuestions();
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function setMode(newMode) {
+      state.mode = newMode;
+      state.examSubmitted = false;
+      state.answers = {};
+      el.btnPractice.classList.toggle("active-mode", newMode === "practice");
+      el.btnExam.classList.toggle("active-mode", newMode === "exam");
+      renderQuestions();
+    }
+
+    el.btnPractice.addEventListener("click", () => setMode("practice"));
+    el.btnExam.addEventListener("click", () => setMode("exam"));
+
+    el.btnSubmit.addEventListener("click", () => {
+      state.examSubmitted = true;
+      renderQuestions();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    el.btnRetryWrong.addEventListener("click", () => {
+      const wrongQuestions = state.questions.filter(q => {
+        const sel = state.answers[q.id];
+        return isRevealed(q.id) && sel !== q.answer;
+      });
+      if (wrongQuestions.length === 0) return;
+      state.questions = wrongQuestions;
+      state.answers = {};
+      state.examSubmitted = false;
+      renderQuestions();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    el.btnShuffle.addEventListener("click", () => {
+      const arr = [...state.questions];
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      state.questions = arr;
+      state.answers = {};
+      state.examSubmitted = false;
+      renderQuestions();
+    });
+
+    el.btnReset.addEventListener("click", () => {
+      state.questions = ORIGINAL_QUESTIONS.map(q => ({ ...q }));
+      state.answers = {};
+      state.examSubmitted = false;
+      renderQuestions();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    el.theoryToggle.addEventListener("click", () => {
+      const hidden = el.theoryBody.classList.toggle("hidden");
+      el.theoryToggle.setAttribute("aria-expanded", String(!hidden));
+      el.theoryArrow.textContent = hidden ? "▼ Mở rộng" : "▲ Thu gọn";
+    });
+
+    renderQuestions();
+  </script>
+</body>
+</html>
