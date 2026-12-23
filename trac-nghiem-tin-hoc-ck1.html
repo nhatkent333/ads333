@@ -1,0 +1,1361 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn Tập Cuối Kỳ 1 Tin Học 7 (2026-2027) - THCS Nguyễn Du</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --success-border: #86efac;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --danger-border: #fca5a5;
+      --warning: #d97706;
+      --warning-bg: #fef3c7;
+      --bg-page: #f1f5f9;
+      --bg-card: #ffffff;
+      --text-main: #0f172a;
+      --text-sub: #334155;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.55;
+      padding: 18px 12px 72px;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+
+    .quiz-header {
+      padding: 18px 20px;
+      margin-bottom: 14px;
+      position: sticky;
+      top: 8px;
+      z-index: 50;
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .quiz-title {
+      margin: 0 0 3px;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .quiz-subtitle {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .stats-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      color: var(--text-sub);
+    }
+
+    .badge.score {
+      background: var(--primary-soft);
+      border-color: #bfdbfe;
+      color: var(--primary);
+    }
+
+    .badge.correct {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+      color: var(--success);
+    }
+
+    .badge.wrong {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+      color: var(--danger);
+    }
+
+    .progress-wrap {
+      width: 100%;
+      height: 7px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #3b82f6, #16a34a);
+      transition: width 0.25s ease;
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      align-items: center;
+    }
+
+    .btn, select.filter-select {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--text-sub);
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn:hover:not(:disabled), select.filter-select:hover {
+      background: #f8fafc;
+      border-color: #cbd5e1;
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+    }
+
+    .btn-success {
+      background: var(--success);
+      border-color: var(--success);
+      color: #ffffff;
+    }
+
+    .btn-success:hover:not(:disabled) {
+      background: #15803d;
+    }
+
+    .btn-warning {
+      background: var(--warning-bg);
+      border-color: #fcd34d;
+      color: #92400e;
+    }
+
+    .btn.active-mode {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .palette-card {
+      padding: 13px 18px;
+      margin-bottom: 14px;
+    }
+
+    .palette-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(36px, 1fr));
+      gap: 6px;
+    }
+
+    .pal-item {
+      height: 33px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--text-sub);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .pal-item:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .pal-item.answered {
+      background: var(--primary-soft);
+      border-color: #93c5fd;
+      color: var(--primary);
+    }
+
+    .pal-item.correct {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+      color: var(--success);
+    }
+
+    .pal-item.wrong {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+      color: var(--danger);
+    }
+
+    .result-banner {
+      padding: 16px 20px;
+      margin-bottom: 14px;
+      border-left: 5px solid var(--primary);
+      display: none;
+    }
+
+    .result-banner.show { display: block; }
+    .result-banner h2 { margin: 0 0 5px; font-size: 1.1rem; }
+    .result-banner p { margin: 0; color: var(--text-sub); font-size: 0.92rem; }
+
+    .question-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .q-card {
+      padding: 18px 20px;
+      scroll-margin-top: 175px;
+    }
+
+    .q-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: #f1f5f9;
+      color: var(--text-sub);
+    }
+
+    .tag.lesson { background: #e0e7ff; color: #3730a3; }
+    .tag.level { background: #fef3c7; color: #92400e; }
+    .tag.type { background: #f0fdf4; color: #166534; }
+
+    .q-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .q-text {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .q-num {
+      color: var(--primary);
+      font-weight: 700;
+      margin-right: 4px;
+    }
+
+    .q-status {
+      flex-shrink: 0;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      display: none;
+    }
+
+    .q-status.correct { display: inline-block; background: var(--success-bg); color: var(--success); }
+    .q-status.wrong { display: inline-block; background: var(--danger-bg); color: var(--danger); }
+
+    /* MCQ */
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 9px;
+    }
+
+    .option-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      width: 100%;
+      text-align: left;
+      padding: 10px 13px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: #ffffff;
+      color: var(--text-main);
+      font-size: 0.93rem;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: #93c5fd;
+      background: #f8fafc;
+    }
+
+    .option-btn:disabled { cursor: default; }
+
+    .opt-letter {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: #f1f5f9;
+      color: var(--text-sub);
+      font-weight: 700;
+      font-size: 0.83rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .option-btn.selected { border-color: var(--primary); background: var(--primary-soft); }
+    .option-btn.selected .opt-letter { background: var(--primary); color: #ffffff; }
+    .option-btn.correct { border-color: var(--success); background: var(--success-bg); }
+    .option-btn.correct .opt-letter { background: var(--success); color: #ffffff; }
+    .option-btn.wrong { border-color: var(--danger); background: var(--danger-bg); }
+    .option-btn.wrong .opt-letter { background: var(--danger); color: #ffffff; }
+
+    /* True / False */
+    .tf-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .tf-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #f8fafc;
+    }
+
+    .tf-row.tf-correct {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+    }
+
+    .tf-row.tf-wrong {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+    }
+
+    .tf-statement {
+      flex: 1 1 360px;
+      font-size: 0.93rem;
+      color: var(--text-main);
+    }
+
+    .tf-actions {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .tf-btn {
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--text-sub);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+
+    .tf-btn.selected {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .tf-btn.correct-ans {
+      background: var(--success);
+      border-color: var(--success);
+      color: #ffffff;
+    }
+
+    .tf-btn.wrong-ans {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #ffffff;
+    }
+
+    /* Short Answer */
+    .short-box {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .short-input {
+      flex: 1 1 280px;
+      padding: 9px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 9px;
+      font-size: 0.94rem;
+      font-family: inherit;
+      color: var(--text-main);
+    }
+
+    .short-input:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .explanation {
+      margin-top: 12px;
+      padding: 10px 13px;
+      border-radius: 9px;
+      background: #f8fafc;
+      border-left: 3.5px solid var(--primary);
+      font-size: 0.89rem;
+      color: var(--text-sub);
+      display: none;
+    }
+
+    .explanation.show { display: block; }
+    .explanation strong { color: var(--text-main); }
+
+    @media (max-width: 600px) {
+      .quiz-header { position: static; padding: 15px; }
+      .q-card { padding: 14px; }
+      .options-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="card quiz-header">
+      <div class="header-top">
+        <div>
+          <h1 class="quiz-title">Đề Cương Ôn Tập Cuối Kỳ 1 - Tin Học 7 (2026–2027)</h1>
+          <p class="quiz-subtitle">Trường THCS Nguyễn Du · Bài 4 đến Bài 10 (42 câu: Nhiều lựa chọn, Đúng/Sai, Trả lời ngắn)</p>
+        </div>
+        <div class="stats-row">
+          <span class="badge" id="stat-progress">Đã làm: 0/42</span>
+          <span class="badge correct" id="stat-correct">Đúng: 0</span>
+          <span class="badge wrong" id="stat-wrong">Sai: 0</span>
+          <span class="badge score" id="stat-score">Điểm: 0.0</span>
+        </div>
+      </div>
+
+      <div class="progress-wrap">
+        <div class="progress-bar" id="progress-bar"></div>
+      </div>
+
+      <div class="controls-row">
+        <div class="btn-group">
+          <button class="btn active-mode" id="btn-mode-practice" type="button">Ôn luyện (Chấm ngay)</button>
+          <button class="btn" id="btn-mode-exam" type="button">Thi thử (Nộp bài)</button>
+          <button class="btn btn-success" id="btn-submit-exam" type="button" style="display: none;">Nộp bài</button>
+        </div>
+        <div class="btn-group">
+          <select class="filter-select" id="filter-lesson" title="Lọc theo bài">
+            <option value="all">Tất cả các bài (42 câu)</option>
+            <option value="Bài 4">Bài 4: Mạng xã hội</option>
+            <option value="Bài 5">Bài 5: Ứng xử trên mạng</option>
+            <option value="Bài 6">Bài 6: Phần mềm bảng tính</option>
+            <option value="Bài 7">Bài 7: Tính toán tự động</option>
+            <option value="Bài 8">Bài 8: Công cụ hỗ trợ tính toán</option>
+            <option value="Bài 9">Bài 9: Trình bày bảng tính</option>
+            <option value="Bài 10">Bài 10: Hoàn thiện bảng tính</option>
+          </select>
+          <button class="btn btn-warning" id="btn-retry-wrong" type="button" style="display: none;">Làm lại câu sai</button>
+          <button class="btn" id="btn-reset" type="button">Làm lại từ đầu</button>
+        </div>
+      </div>
+    </header>
+
+    <section class="card result-banner" id="result-banner">
+      <h2 id="result-title">Kết quả làm bài</h2>
+      <p id="result-desc"></p>
+    </section>
+
+    <section class="card palette-card">
+      <div class="palette-title">Danh sách câu hỏi (bấm để nhảy nhanh)</div>
+      <div class="palette-grid" id="palette-grid"></div>
+    </section>
+
+    <main class="question-list" id="question-list"></main>
+  </div>
+
+  <script>
+    const ORIGINAL_QUESTIONS = [
+      // BÀI 4
+      {
+        id: 1, lesson: "Bài 4", level: "NB", type: "mcq",
+        question: "Website nào sau đây là một mạng xã hội phổ biến chuyên về chia sẻ và xem video trực tuyến?",
+        options: ["Facebook", "YouTube", "Instagram", "Zalo"],
+        answer: 1,
+        explain: "YouTube là trang mạng xã hội chuyên về chia sẻ và xem video trực tuyến toàn cầu."
+      },
+      {
+        id: 2, lesson: "Bài 4", level: "NB", type: "mcq",
+        question: "Chức năng nào sau đây KHÔNG phải là chức năng cơ bản của mạng xã hội?",
+        options: [
+          "Kết nối và giao lưu bạn bè.",
+          "Chia sẻ suy nghĩ, hình ảnh, video.",
+          "Tự động sửa chữa phần cứng máy tính bị hỏng.",
+          "Thảo luận nhóm trực tuyến."
+        ],
+        answer: 2,
+        explain: "Mạng xã hội là môi trường phần mềm trực tuyến, không thể sửa chữa thiết bị phần cứng."
+      },
+      {
+        id: 3, lesson: "Bài 4", level: "TH", type: "mcq",
+        question: "Hành vi nào sau đây vi phạm pháp luật và quy định khi sử dụng mạng xã hội?",
+        options: [
+          "Chia sẻ bài viết hướng dẫn học tập tốt.",
+          "Đưa thông tin bịa đặt, sai sự thật làm ảnh hưởng uy tín người khác.",
+          "Kết bạn với các bạn cùng lớp.",
+          "Đăng ảnh kỉ niệm chuyến đi dã ngoại của gia đình."
+        ],
+        answer: 1,
+        explain: "Đưa tin sai sự thật, xúc phạm danh dự người khác là hành vi vi phạm Luật An ninh mạng."
+      },
+      {
+        id: 4, lesson: "Bài 4", level: "VD", type: "mcq",
+        question: "Bạn An muốn tạo một không gian trực tuyến để các thành viên nhóm 1 lớp 7A cùng thảo luận bài tập môn Tin học. An nên chọn tính năng nào trên mạng xã hội?",
+        options: [
+          "Đổi mật khẩu cá nhân.",
+          "Tạo nhóm (Group) thảo luận riêng.",
+          "Tìm kiếm từ khóa công khai.",
+          "Đăng ảnh đại diện."
+        ],
+        answer: 1,
+        explain: "Tính năng Tạo nhóm (Group) cho phép tập hợp các thành viên để trao đổi tài liệu và thảo luận riêng tư."
+      },
+      {
+        id: 5, lesson: "Bài 4", level: "TH", type: "tf",
+        question: "Xác định tính Đúng / Sai của các phát biểu sau về mạng xã hội:",
+        items: [
+          { key: "a", text: "Mạng xã hội giúp mọi người giao lưu, kết nối và chia sẻ thông tin trực tuyến.", answer: true },
+          { key: "b", text: "Bất kỳ ai ở mọi lứa tuổi đều có thể đăng ký tài khoản mạng xã hội mà không cần tuân thủ quy định độ tuổi tối thiểu.", answer: false },
+          { key: "c", text: "Thông tin trên mạng xã hội rất đa dạng nhưng người dùng cần biết chọn lọc vì có thể chứa tin giả, tin chưa kiểm chứng.", answer: true },
+          { key: "d", text: "Phát tán thông tin sai sự thật trên mạng xã hội có thể bị xử phạt hành chính hoặc truy cứu trách nhiệm hình sự.", answer: true }
+        ],
+        explain: "a) Đúng | b) Sai (cần tuân thủ độ tuổi tối thiểu theo quy định) | c) Đúng | d) Đúng."
+      },
+      {
+        id: 6, lesson: "Bài 4", level: "NB", type: "short",
+        question: "Kể tên 3 trang mạng xã hội thông dụng tại Việt Nam hiện nay.",
+        keywords: ["facebook", "zalo", "youtube", "tiktok", "instagram"],
+        minMatches: 2,
+        sampleAnswer: "Facebook, Zalo, YouTube (hoặc TikTok, Instagram)."
+      },
+
+      // BÀI 5
+      {
+        id: 7, lesson: "Bài 5", level: "NB", type: "mcq",
+        question: "Biểu hiện nào sau đây cảnh báo một học sinh có nguy cơ mắc bệnh nghiện Internet?",
+        options: [
+          "Vào mạng tìm tài liệu học tập theo hướng dẫn của giáo viên.",
+          "Thức quá khuya chơi game, bỏ bê học hành và cáu kỉnh khi không được sử dụng máy tính.",
+          "Gửi thư điện tử nộp bài tập đúng hạn.",
+          "Tra từ điển trực tuyến khi làm bài tập tiếng Anh."
+        ],
+        answer: 1,
+        explain: "Thức khuya chơi game, bỏ học và thay đổi cảm xúc cáu kỉnh là biểu hiện bệnh nghiện Internet."
+      },
+      {
+        id: 8, lesson: "Bài 5", level: "NB", type: "mcq",
+        question: "Khi vô tình truy cập vào trang web có nội dung bạo lực hoặc không phù hợp lứa tuổi, em nên làm gì?",
+        options: [
+          "Đóng ngay trang web đó và báo cho người lớn nếu cần.",
+          "Gửi liên kết trang web đó cho bạn bè cùng xem.",
+          "Lưu địa chỉ trang web vào danh sách yêu thích.",
+          "Tiếp tục xem hết nội dung."
+        ],
+        answer: 0,
+        explain: "Cần đóng trang web xấu lập tức và thông báo cho cha mẹ/thầy cô."
+      },
+      {
+        id: 9, lesson: "Bài 5", level: "TH", type: "mcq",
+        question: "Khi bị ai đó nhắn tin đe dọa hoặc bắt nạt trên mạng, cách xử lý hợp lý và an toàn nhất là gì?",
+        options: [
+          "Nhắn tin chửi lại và đe dọa lại người đó.",
+          "Cố gắng chịu đựng và giấu giếm không cho ai biết.",
+          "Chia sẻ ngay với bố mẹ, thầy cô giáo để nhận sự trợ giúp.",
+          "Tự một mình hẹn gặp trực tiếp người đó."
+        ],
+        answer: 2,
+        explain: "Nhờ sự trợ giúp của người lớn tin cậy là biện pháp an toàn nhất khi bị bắt nạt trên mạng."
+      },
+      {
+        id: 10, lesson: "Bài 5", level: "VD", type: "mcq",
+        question: "Hành động nào sau đây thể hiện người ứng xử có văn hóa khi giao tiếp qua mạng?",
+        options: [
+          "Luôn sử dụng ngôn ngữ lịch sự, tôn trọng người đang giao tiếp.",
+          "Tự ý đăng ảnh riêng tư của người khác khi chưa xin phép.",
+          "Sử dụng từ ngữ thô tục trong bình luận.",
+          "Lan truyền những tin đồn giật gân chưa kiểm chứng."
+        ],
+        answer: 0,
+        explain: "Sử dụng ngôn ngữ lịch sự, tôn trọng người khác thể hiện văn hóa ứng xử trên mạng."
+      },
+      {
+        id: 11, lesson: "Bài 5", level: "TH", type: "tf",
+        question: "Xác định tính Đúng / Sai của các phát biểu sau về ứng xử trên mạng:",
+        items: [
+          { key: "a", text: "Giao tiếp qua mạng cần tuân thủ sự văn minh, lịch sự tương tự như giao tiếp trực tiếp trong đời thực.", answer: true },
+          { key: "b", text: "Tự ý đọc tin nhắn hoặc thư điện tử cá nhân của người khác là hành vi vi phạm sự riêng tư.", answer: true },
+          { key: "c", text: "Chơi game trực tuyến liên tục nhiều giờ mỗi ngày không gây ảnh hưởng xấu đến sức khỏe.", answer: false },
+          { key: "d", text: "Khi gặp tình huống bị bắt nạt hoặc lừa đảo trên mạng, nên chủ động tìm sự tư vấn từ người lớn tin cậy.", answer: true }
+        ],
+        explain: "a) Đúng | b) Đúng | c) Sai | d) Đúng."
+      },
+      {
+        id: 12, lesson: "Bài 5", level: "NB", type: "short",
+        question: "Nêu 1 quy tắc quan trọng khi nhận được tin nhắn từ người lạ yêu cầu cung cấp thông tin cá nhân hoặc mật khẩu tài khoản.",
+        keywords: ["không cung cấp", "không gửi", "không chia sẻ", "tuyệt đối không"],
+        minMatches: 1,
+        sampleAnswer: "Tuyệt đối không cung cấp / không gửi thông tin cá nhân hay mật khẩu cho người lạ."
+      },
+
+      // BÀI 6
+      {
+        id: 13, lesson: "Bài 6", level: "NB", type: "mcq",
+        question: "Giao giữa một hàng và một cột trên trang tính được gọi là gì?",
+        options: ["Vùng dữ liệu.", "Ô tính.", "Hộp địa chỉ.", "Trang tính."],
+        answer: 1,
+        explain: "Giao điểm giữa một cột và một hàng tạo thành một ô tính."
+      },
+      {
+        id: 14, lesson: "Bài 6", level: "NB", type: "mcq",
+        question: "Trên trang tính, địa chỉ của ô nằm trên cột C và hàng 5 được viết chính xác là gì?",
+        options: ["5C", "C-5", "C5", "C:5"],
+        answer: 2,
+        explain: "Địa chỉ ô = Tên cột + Tên hàng (C5)."
+      },
+      {
+        id: 15, lesson: "Bài 6", level: "TH", type: "mcq",
+        question: "Khi nhập dữ liệu vào ô tính, phần mềm bảng tính sẽ tự động căn lề mặc định như thế nào?",
+        options: [
+          "Dữ liệu văn bản căn phải, dữ liệu số căn trái.",
+          "Dữ liệu văn bản căn trái, dữ liệu số và ngày tháng căn phải.",
+          "Tất cả dữ liệu đều căn giữa.",
+          "Tất cả dữ liệu đều căn trái."
+        ],
+        answer: 1,
+        explain: "Mặc định văn bản căn trái, dữ liệu số và ngày tháng căn phải."
+      },
+      {
+        id: 16, lesson: "Bài 6", level: "VD", type: "mcq",
+        question: "Giả sử em muốn chọn vùng dữ liệu từ ô B2 đến ô D6. Địa chỉ vùng dữ liệu này được biểu diễn như thế nào?",
+        options: ["B2-D6", "B2..D6", "B2:D6", "B2;D6"],
+        answer: 2,
+        explain: "Địa chỉ vùng dữ liệu gồm địa chỉ ô góc trên trái và góc dưới phải, phân cách bởi dấu hai chấm (:)."
+      },
+      {
+        id: 17, lesson: "Bài 6", level: "TH", type: "tf",
+        question: "Xác định tính Đúng / Sai của các phát biểu sau về phần mềm bảng tính:",
+        items: [
+          { key: "a", text: "Các cột được đặt tên bằng chữ cái (A, B, C...), các hàng được đặt tên bằng chữ số (1, 2, 3...).", answer: true },
+          { key: "b", text: "Để thay đổi độ rộng cột, đưa con trỏ chuột vào vạch ranh giới giữa hai tên cột và kéo thả chuột.", answer: true },
+          { key: "c", text: "Địa chỉ của một vùng dữ liệu gồm địa chỉ hai ô góc phân cách nhau bởi dấu chấm phẩy (;).", answer: false },
+          { key: "d", text: "Dữ liệu ngày tháng khi nhập đúng khuôn dạng sẽ tự động căn phải trong ô tính.", answer: true }
+        ],
+        explain: "a) Đúng | b) Đúng | c) Sai (phân cách bằng dấu hai chấm :) | d) Đúng."
+      },
+      {
+        id: 18, lesson: "Bài 6", level: "NB", type: "short",
+        question: "Vùng nằm ngay phía trên tên các cột, dùng để hiển thị hoặc nhập nội dung/công thức của ô hiện thời được gọi là gì?",
+        keywords: ["vùng nhập dữ liệu", "thanh công thức", "formula bar"],
+        minMatches: 1,
+        sampleAnswer: "Vùng nhập dữ liệu (Thanh công thức - Formula bar)."
+      },
+
+      // BÀI 7
+      {
+        id: 19, lesson: "Bài 7", level: "NB", type: "mcq",
+        question: "Công thức nhập vào ô tính trong phần mềm bảng tính BẮT BUỘC phải bắt đầu bằng ký hiệu nào?",
+        options: ["Dấu ngoặc đơn (", "Dấu cộng +", "Dấu bằng =", "Dấu hai chấm :"],
+        answer: 2,
+        explain: "Mọi công thức trong bảng tính luôn bắt đầu bằng dấu '='."
+      },
+      {
+        id: 20, lesson: "Bài 7", level: "NB", type: "mcq",
+        question: "Giả sử ô A1 có giá trị 10, ô B1 có giá trị 5. Công thức =A1+B1 tại ô C1 sẽ cho kết quả là bao nhiêu?",
+        options: ["15", "105", "A1B1", "#VALUE!"],
+        answer: 0,
+        explain: "Tính tổng giá trị A1 (10) và B1 (5) = 15."
+      },
+      {
+        id: 21, lesson: "Bài 7", level: "TH", type: "mcq",
+        question: "Ưu điểm lớn nhất của việc sử dụng địa chỉ ô trong công thức (như =C4*D4) so với nhập số trực tiếp (như =25*10) là gì?",
+        options: [
+          "Giúp bảng tính tính toán nhanh hơn.",
+          "Kết quả tính toán tự động cập nhật khi dữ liệu ở các ô C4, D4 thay đổi.",
+          "Tránh được việc phải gõ dấu =.",
+          "Công thức không bị mất khi lưu tệp."
+        ],
+        answer: 1,
+        explain: "Sử dụng địa chỉ ô giúp bảng tính điều khiển tính toán tự động khi dữ liệu thay đổi."
+      },
+      {
+        id: 22, lesson: "Bài 7", level: "VD", type: "mcq",
+        question: "Ô E4 có công thức =C4*D4. Khi sao chép công thức từ ô E4 xuống ô E5, công thức tại ô E5 sẽ tự động điều chỉnh thành gì?",
+        options: ["=C4*D4", "=C5*D5", "=C5*D4", "=E4*E5"],
+        answer: 1,
+        explain: "Địa chỉ ô tự động thay đổi tương ứng theo vị trí tương đối (E4 -> E5 thì C4*D4 -> C5*D5)."
+      },
+      {
+        id: 23, lesson: "Bài 7", level: "TH", type: "tf",
+        question: "Xác định tính Đúng / Sai của các phát biểu sau về công thức trong bảng tính:",
+        items: [
+          { key: "a", text: "Nếu nhập =2*(3+5) vào ô tính thì ô đó sẽ hiển thị kết quả là 16.", answer: true },
+          { key: "b", text: "Khi sao chép công thức chứa địa chỉ ô, vị trí tương đối giữa ô chứa công thức và ô có địa chỉ trong công thức không thay đổi.", answer: true },
+          { key: "c", text: "Nhập công thức =A1+B1 hay A1+B1 (không gõ dấu =) đều cho kết quả tính toán như nhau.", answer: false },
+          { key: "d", text: "Nếu ô A1 đổi giá trị từ 5 thành 10, công thức =A1+2 ở ô A2 sẽ tự động cập nhật kết quả từ 7 thành 12.", answer: true }
+        ],
+        explain: "a) Đúng | b) Đúng | c) Sai (không có dấu = thì chỉ là văn bản) | d) Đúng."
+      },
+      {
+        id: 24, lesson: "Bài 7", level: "VD", type: "short",
+        question: "Tại ô C3 có công thức =A3+B3. Nếu sao chép công thức này từ ô C3 sang ô C6 thì công thức tại ô C6 sẽ là gì?",
+        exactNormalized: ["=a6+b6"],
+        sampleAnswer: "=A6+B6"
+      },
+
+      // BÀI 8
+      {
+        id: 25, lesson: "Bài 8", level: "NB", type: "mcq",
+        question: "Hàm nào sau đây dùng để tính tổng các giá trị số trong một vùng dữ liệu?",
+        options: ["SUM", "AVERAGE", "MAX", "COUNT"],
+        answer: 0,
+        explain: "Hàm SUM dùng để tính tổng."
+      },
+      {
+        id: 26, lesson: "Bài 8", level: "NB", type: "mcq",
+        question: "Cú pháp viết hàm tính giá trị trung bình của vùng dữ liệu từ ô C4 đến ô C8 là gì?",
+        options: ["=AVERAGE(C4:C8)", "=SUM(C4:C8)", "=MAX(C4:C8)", "=COUNT(C4:C8)"],
+        answer: 0,
+        explain: "Hàm AVERAGE dùng để tính giá trị trung bình."
+      },
+      {
+        id: 27, lesson: "Bài 8", level: "TH", type: "mcq",
+        question: "Phát biểu nào sau đây giải thích ĐÚNG đặc điểm tính toán của các hàm SUM, AVERAGE, MAX, MIN, COUNT?",
+        options: [
+          "Hàm tính toán trên tất cả các ký tự chữ cái.",
+          "Hàm chỉ tính toán trên các ô chứa dữ liệu số và tự động bỏ qua các ô chứa văn bản hoặc ô trống.",
+          "Hàm báo lỗi nếu vùng dữ liệu chứa ô trống.",
+          "Hàm không thể tính toán trên vùng dữ liệu nhiều ô."
+        ],
+        answer: 1,
+        explain: "Các hàm số học chỉ xử lý dữ liệu số và tự động bỏ qua văn bản hoặc ô trống."
+      },
+      {
+        id: 28, lesson: "Bài 8", level: "VD", type: "mcq",
+        question: "Ô E9 lưu danh sách điểm của 5 học sinh tại vùng C4:C8. Để tìm điểm số cao nhất trong vùng này, em gõ công thức nào?",
+        options: ["=MIN(C4:C8)", "=MAX(C4:C8)", "=SUM(C4:C8)", "=AVERAGE(C4:C8)"],
+        answer: 1,
+        explain: "Hàm MAX dùng để tìm giá trị lớn nhất trong vùng dữ liệu."
+      },
+      {
+        id: 29, lesson: "Bài 8", level: "TH", type: "tf",
+        question: "Xác định tính Đúng / Sai của các phát biểu sau về các hàm tính toán:",
+        items: [
+          { key: "a", text: "Hàm MAX dùng để tìm giá trị lớn nhất, hàm MIN dùng để tìm giá trị nhỏ nhất trong vùng dữ liệu số.", answer: true },
+          { key: "b", text: "Hàm COUNT(C4:C10) dùng để đếm số ô chứa dữ liệu kiểu văn bản trong vùng C4:C10.", answer: false },
+          { key: "c", text: "Trong bảng tính, tất cả các tên hàm phải viết hoa hoàn toàn, nếu viết chữ thường phần mềm sẽ báo lỗi.", answer: false },
+          { key: "d", text: "Hàm =AVERAGE(10, 20, 30) sẽ trả về kết quả là 20.", answer: true }
+        ],
+        explain: "a) Đúng | b) Sai (COUNT đếm ô chứa dữ liệu số) | c) Sai (tên hàm không phân biệt chữ hoa/thường) | d) Đúng."
+      },
+      {
+        id: 30, lesson: "Bài 8", level: "VD", type: "short",
+        question: "Viết công thức sử dụng hàm để tính giá trị trung bình cho vùng dữ liệu từ ô D4 đến ô D15.",
+        exactNormalized: ["=average(d4:d15)"],
+        sampleAnswer: "=AVERAGE(D4:D15)"
+      },
+
+      // BÀI 9
+      {
+        id: 31, lesson: "Bài 9", level: "NB", type: "mcq",
+        question: "Nút lệnh Merge & Center trên thẻ Home của phần mềm bảng tính có chức năng gì?",
+        options: [
+          "Gộp các ô được chọn thành một ô duy nhất và căn giữa dữ liệu.",
+          "Đổi phông chữ cho bảng tính.",
+          "Xóa vĩnh viễn các ô được chọn.",
+          "Tự động tính tổng các ô."
+        ],
+        answer: 0,
+        explain: "Merge & Center dùng để gộp nhiều ô liền kề và căn giữa dữ liệu."
+      },
+      {
+        id: 32, lesson: "Bài 9", level: "NB", type: "mcq",
+        question: "Thao tác nào sau đây dùng để chèn thêm một hàng mới phía trên hàng đang chọn?",
+        options: [
+          "Nháy chuột phải vào tên hàng -> Chọn Insert.",
+          "Nhấn phím Delete.",
+          "Nháy đúp chuột vào tên hàng.",
+          "Nháy chọn lệnh Format Cell."
+        ],
+        answer: 0,
+        explain: "Nháy chuột phải vào dòng tiêu đề hàng và chọn Insert để chèn hàng mới."
+      },
+      {
+        id: 33, lesson: "Bài 9", level: "TH", type: "mcq",
+        question: "Phát biểu nào sau đây diễn tả ĐÚNG tác dụng của việc định dạng bảng tính (chọn phông chữ, màu nền, đường biên, căn lề)?",
+        options: [
+          "Giúp bảng tính tính toán nhanh hơn 100 lần.",
+          "Giúp bảng tính rõ ràng, khoa học, làm nổi bật dữ liệu quan trọng và tăng tính thẩm mỹ.",
+          "Giúp tự động xóa các ô trống.",
+          "Làm mất dữ liệu cũ."
+        ],
+        answer: 1,
+        explain: "Định dạng giúp trình bày thông tin khoa học, nổi bật và đẹp mắt."
+      },
+      {
+        id: 34, lesson: "Bài 9", level: "VD", type: "mcq",
+        question: "Để định dạng số trong ô C4 hiển thị ký hiệu phần trăm (ví dụ 20%), em chọn nút lệnh nào trên nhóm lệnh Number của thẻ Home?",
+        options: [
+          "Nút lệnh $",
+          "Nút lệnh % (Percent Style)",
+          "Nút lệnh Comma Style (,)",
+          "Nút lệnh Increase Decimal"
+        ],
+        answer: 1,
+        explain: "Nút lệnh % (Percent Style) định dạng dữ liệu số dưới dạng phần trăm."
+      },
+      {
+        id: 35, lesson: "Bài 9", level: "TH", type: "tf",
+        question: "Xác định tính Đúng / Sai của các phát biểu sau về trình bày bảng tính:",
+        items: [
+          { key: "a", text: "Nút lệnh Merge & Center chỉ có thể gộp các ô liền kề tạo thành vùng dữ liệu hình chữ nhật.", answer: true },
+          { key: "b", text: "Khi xóa một hàng/cột, dữ liệu trong hàng/cột đó sẽ bị xóa vĩnh viễn khỏi bảng tính.", answer: false },
+          { key: "c", text: "Thao tác gộp ô sẽ giữ lại dữ liệu của ô ở góc trên bên trái vùng gộp và xóa dữ liệu ở các ô khác.", answer: true },
+          { key: "d", text: "Có thể định dạng màu nền và màu chữ khác nhau cho hàng tiêu đề của bảng tính để tăng tính quan sát.", answer: true }
+        ],
+        explain: "a) Đúng | b) Sai (có thể hoàn tác bằng Undo/Ctrl+Z) | c) Đúng | d) Đúng."
+      },
+      {
+        id: 36, lesson: "Bài 9", level: "VD", type: "short",
+        question: "Nêu các bước cơ bản để gộp vùng ô B2:E2 thành một ô và căn giữa dòng tiêu đề bảng tính.",
+        keywords: ["b2:e2", "home", "merge"],
+        minMatches: 2,
+        sampleAnswer: "Bước 1: Chọn vùng ô B2:E2 -> Bước 2: Vào thẻ Home, tại nhóm Alignment chọn nút lệnh Merge & Center."
+      },
+
+      // BÀI 10
+      {
+        id: 37, lesson: "Bài 10", level: "NB", type: "mcq",
+        question: "Để đổi tên một trang tính (Sheet) trong bảng tính, thao tác nào sau đây là đúng?",
+        options: [
+          "Nháy đúp chuột vào tên trang tính, gõ tên mới rồi nhấn phím Enter.",
+          "Nhấn phím Delete.",
+          "Nháy chuột vào ô A1.",
+          "Đóng phần mềm bảng tính."
+        ],
+        answer: 0,
+        explain: "Nháy đúp chuột vào tab tên trang tính để đổi tên."
+      },
+      {
+        id: 38, lesson: "Bài 10", level: "NB", type: "mcq",
+        question: "Để xóa một trang tính khỏi bảng tính, em nháy nút phải chuột vào tên trang tính đó rồi chọn lệnh nào?",
+        options: ["Insert", "Delete", "Rename", "Hide"],
+        answer: 1,
+        explain: "Chọn Delete từ menu ngữ cảnh để xóa trang tính."
+      },
+      {
+        id: 39, lesson: "Bài 10", level: "TH", type: "mcq",
+        question: "Việc thiết lập trang in (Page Setup) trước khi in bảng tính mang lại lợi ích gì?",
+        options: [
+          "Giúp máy tính diệt virus tự động.",
+          "Giúp điều chỉnh hướng giấy, lề trang, vùng in để bảng tính hiển thị trọn vẹn, không bị đứt đoạn bảng.",
+          "Giúp tự động nhập thêm dữ liệu.",
+          "Làm tăng dung lượng đĩa cứng."
+        ],
+        answer: 1,
+        explain: "Page Setup giúp kiểm soát thông số in ấn chỉn chu, tránh tràn/ngắt bảng ngắt đứt đoạn."
+      },
+      {
+        id: 40, lesson: "Bài 10", level: "VD", type: "mcq",
+        question: "Em muốn in bảng dữ liệu theo chiều ngang của khổ giấy A4 để chứa hết tất cả các cột. Em cần chọn thiết lập hướng giấy nào trong thẻ Page Layout?",
+        options: ["Portrait", "Landscape", "Margins", "Size"],
+        answer: 1,
+        explain: "Landscape chọn hướng giấy in ngang."
+      },
+      {
+        id: 41, lesson: "Bài 10", level: "TH", type: "tf",
+        question: "Xác định tính Đúng / Sai của các phát biểu sau về hoàn thiện bảng tính:",
+        items: [
+          { key: "a", text: "Mỗi tệp bảng tính có thể chứa nhiều trang tính khác nhau.", answer: true },
+          { key: "b", text: "Chế độ xem trước khi in (Print Preview) cho phép kiểm tra trang in trước khi quyết định in ra giấy.", answer: true },
+          { key: "c", text: "Không thể thiết lập vùng in riêng lẻ mà bắt buộc phải in toàn bộ tất cả các trang tính trong tệp.", answer: false },
+          { key: "d", text: "Nháy chuột vào nút dấu cộng (+) cạnh danh sách tên sheet dùng để tạo thêm một trang tính mới.", answer: true }
+        ],
+        explain: "a) Đúng | b) Đúng | c) Sai (có thể chọn Set Print Area hoặc in từng trang tính) | d) Đúng."
+      },
+      {
+        id: 42, lesson: "Bài 10", level: "VD", type: "short",
+        question: "Nêu các bước đổi tên trang tính 'Sheet1' thành 'BangDiem7A'.",
+        keywords: ["sheet1", "bangdiem7a", "enter"],
+        minMatches: 2,
+        sampleAnswer: "Bước 1: Nháy đúp chuột vào tên 'Sheet1' (hoặc nháy chuột phải chọn Rename) -> Bước 2: Gõ tên mới 'BangDiem7A' -> Bước 3: Nhấn phím Enter."
+      }
+    ];
+
+    const LETTERS = ["A", "B", "C", "D"];
+    const TYPE_LABELS = {
+      mcq: "Nhiều lựa chọn",
+      tf: "Đúng / Sai",
+      short: "Trả lời ngắn"
+    };
+
+    let state = {
+      mode: "practice", // "practice" | "exam"
+      examSubmitted: false,
+      lessonFilter: "all",
+      questions: ORIGINAL_QUESTIONS.map(q => ({ ...q })),
+      answers: {} // mcq: number, tf: {a: bool, ...}, short: {text: string, checked: bool}
+    };
+
+    const el = {
+      list: document.getElementById("question-list"),
+      palette: document.getElementById("palette-grid"),
+      statProgress: document.getElementById("stat-progress"),
+      statCorrect: document.getElementById("stat-correct"),
+      statWrong: document.getElementById("stat-wrong"),
+      statScore: document.getElementById("stat-score"),
+      progressBar: document.getElementById("progress-bar"),
+      btnPractice: document.getElementById("btn-mode-practice"),
+      btnExam: document.getElementById("btn-mode-exam"),
+      btnSubmit: document.getElementById("btn-submit-exam"),
+      btnRetryWrong: document.getElementById("btn-retry-wrong"),
+      btnReset: document.getElementById("btn-reset"),
+      filterLesson: document.getElementById("filter-lesson"),
+      resultBanner: document.getElementById("result-banner"),
+      resultTitle: document.getElementById("result-title"),
+      resultDesc: document.getElementById("result-desc")
+    };
+
+    function getVisibleQuestions() {
+      if (state.lessonFilter === "all") return state.questions;
+      return state.questions.filter(q => q.lesson === state.lessonFilter);
+    }
+
+    function normalizeText(s) {
+      return String(s || "").trim().toLowerCase().replace(/\s+/g, "");
+    }
+
+    function isShortCorrect(q, text) {
+      const val = String(text || "").trim();
+      if (!val) return false;
+      if (q.exactNormalized) {
+        return q.exactNormalized.includes(normalizeText(val));
+      }
+      if (q.keywords) {
+        const lower = val.toLowerCase();
+        let hits = 0;
+        q.keywords.forEach(kw => {
+          if (lower.includes(kw)) hits++;
+        });
+        return hits >= (q.minMatches || 1);
+      }
+      return false;
+    }
+
+    function getQuestionStatus(q) {
+      const ans = state.answers[q.id];
+      if (q.type === "mcq") {
+        const answered = ans !== undefined;
+        const revealed = state.mode === "practice" ? answered : state.examSubmitted;
+        if (!revealed) return { answered, revealed: false, correct: false };
+        return { answered, revealed: true, correct: ans === q.answer };
+      }
+      if (q.type === "tf") {
+        const tfAns = ans || {};
+        const count = Object.keys(tfAns).length;
+        const answered = count === q.items.length;
+        const revealed = state.mode === "practice" ? answered : state.examSubmitted;
+        if (!revealed) return { answered, revealed: false, correct: false };
+        const allCorrect = q.items.every(it => tfAns[it.key] === it.answer);
+        return { answered, revealed: true, correct: allCorrect };
+      }
+      if (q.type === "short") {
+        const sAns = ans || { text: "", checked: false };
+        const answered = sAns.text.trim().length > 0;
+        const revealed = state.mode === "practice" ? sAns.checked : state.examSubmitted;
+        if (!revealed) return { answered, revealed: false, correct: false };
+        return { answered, revealed: true, correct: isShortCorrect(q, sAns.text) };
+      }
+      return { answered: false, revealed: false, correct: false };
+    }
+
+    function updateStats() {
+      const visible = getVisibleQuestions();
+      const total = visible.length;
+      let answeredCount = 0;
+      let correctCount = 0;
+      let wrongCount = 0;
+
+      visible.forEach(q => {
+        const st = getQuestionStatus(q);
+        if (st.answered) answeredCount++;
+        if (st.revealed) {
+          if (st.correct) correctCount++;
+          else wrongCount++;
+        }
+      });
+
+      const score = total > 0 ? ((correctCount / total) * 10).toFixed(1) : "0.0";
+      el.statProgress.textContent = `Đã làm: ${answeredCount}/${total}`;
+      el.statCorrect.textContent = `Đúng: ${correctCount}`;
+      el.statWrong.textContent = `Sai: ${wrongCount}`;
+      el.statScore.textContent = `Điểm: ${score}`;
+
+      const pct = total > 0 ? Math.round((answeredCount / total) * 100) : 0;
+      el.progressBar.style.width = `${pct}%`;
+
+      el.btnRetryWrong.style.display = wrongCount > 0 ? "inline-block" : "none";
+      el.btnSubmit.style.display =
+        state.mode === "exam" && !state.examSubmitted ? "inline-block" : "none";
+
+      if (state.mode === "exam" && state.examSubmitted) {
+        el.resultBanner.classList.add("show");
+        el.resultTitle.textContent = `Kết quả thi thử: ${correctCount}/${total} câu đúng (${score} / 10 điểm)`;
+        el.resultDesc.textContent =
+          wrongCount === 0
+            ? "Xuất sắc! Bạn đã trả lời đúng tất cả các câu hỏi."
+            : `Còn ${wrongCount} câu chưa đúng hoặc bỏ trống. Bạn có thể bấm "Làm lại câu sai" để ôn kỹ hơn.`;
+      } else {
+        el.resultBanner.classList.remove("show");
+      }
+    }
+
+    function renderPalette() {
+      const visible = getVisibleQuestions();
+      el.palette.innerHTML = "";
+      visible.forEach(q => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "pal-item";
+        btn.textContent = q.id;
+        btn.title = `Câu ${q.id} (${q.lesson})`;
+
+        const st = getQuestionStatus(q);
+        if (st.revealed) {
+          btn.classList.add(st.correct ? "correct" : "wrong");
+        } else if (st.answered) {
+          btn.classList.add("answered");
+        }
+
+        btn.addEventListener("click", () => {
+          const target = document.getElementById(`q-card-${q.id}`);
+          if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+        el.palette.appendChild(btn);
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderQuestions() {
+      const visible = getVisibleQuestions();
+      el.list.innerHTML = "";
+
+      visible.forEach(q => {
+        const card = document.createElement("article");
+        card.className = "card q-card";
+        card.id = `q-card-${q.id}`;
+
+        const st = getQuestionStatus(q);
+
+        const meta = document.createElement("div");
+        meta.className = "q-meta";
+        meta.innerHTML = `
+          <span class="tag lesson">${escapeHtml(q.lesson)}</span>
+          <span class="tag level">${escapeHtml(q.level)}</span>
+          <span class="tag type">${escapeHtml(TYPE_LABELS[q.type])}</span>
+        `;
+        card.appendChild(meta);
+
+        const header = document.createElement("div");
+        header.className = "q-header";
+
+        const qText = document.createElement("div");
+        qText.className = "q-text";
+        qText.innerHTML = `<span class="q-num">Câu ${q.id}:</span> ${escapeHtml(q.question)}`;
+
+        const status = document.createElement("span");
+        status.className = "q-status";
+        if (st.revealed) {
+          status.classList.add(st.correct ? "correct" : "wrong");
+          status.textContent = st.correct ? "✓ Đúng" : "✕ Sai";
+        }
+
+        header.appendChild(qText);
+        header.appendChild(status);
+        card.appendChild(header);
+
+        if (q.type === "mcq") {
+          const sel = state.answers[q.id];
+          const optGrid = document.createElement("div");
+          optGrid.className = "options-grid";
+
+          q.options.forEach((optText, oIdx) => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "option-btn";
+
+            if (st.revealed) {
+              btn.disabled = true;
+              if (oIdx === q.answer) btn.classList.add("correct");
+              else if (sel === oIdx) btn.classList.add("wrong");
+            } else if (sel === oIdx) {
+              btn.classList.add("selected");
+            }
+
+            btn.innerHTML = `<span class="opt-letter">${LETTERS[oIdx]}</span><span>${escapeHtml(optText)}</span>`;
+            btn.addEventListener("click", () => {
+              if (st.revealed) return;
+              state.answers[q.id] = oIdx;
+              renderQuestions();
+            });
+            optGrid.appendChild(btn);
+          });
+          card.appendChild(optGrid);
+
+          const exp = document.createElement("div");
+          exp.className = "explanation" + (st.revealed ? " show" : "");
+          exp.innerHTML = `<strong>Đáp án đúng: ${LETTERS[q.answer]}.</strong> ${escapeHtml(q.explain)}`;
+          card.appendChild(exp);
+        } else if (q.type === "tf") {
+          const tfAns = state.answers[q.id] || {};
+          const tfList = document.createElement("div");
+          tfList.className = "tf-list";
+
+          q.items.forEach(item => {
+            const row = document.createElement("div");
+            row.className = "tf-row";
+
+            const val = tfAns[item.key];
+            const itemRevealed = state.mode === "practice" ? val !== undefined : state.examSubmitted;
+
+            if (itemRevealed) {
+              row.classList.add(val === item.answer ? "tf-correct" : "tf-wrong");
+            }
+
+            const stmt = document.createElement("div");
+            stmt.className = "tf-statement";
+            stmt.innerHTML = `<strong>${item.key})</strong> ${escapeHtml(item.text)}`;
+
+            const actions = document.createElement("div");
+            actions.className = "tf-actions";
+
+            [true, false].forEach(boolVal => {
+              const b = document.createElement("button");
+              b.type = "button";
+              b.className = "tf-btn";
+              b.textContent = boolVal ? "Đúng" : "Sai";
+
+              if (itemRevealed) {
+                b.disabled = true;
+                if (boolVal === item.answer) b.classList.add("correct-ans");
+                else if (val === boolVal) b.classList.add("wrong-ans");
+              } else if (val === boolVal) {
+                b.classList.add("selected");
+              }
+
+              b.addEventListener("click", () => {
+                if (itemRevealed) return;
+                if (!state.answers[q.id]) state.answers[q.id] = {};
+                state.answers[q.id][item.key] = boolVal;
+                renderQuestions();
+              });
+              actions.appendChild(b);
+            });
+
+            row.appendChild(stmt);
+            row.appendChild(actions);
+            tfList.appendChild(row);
+          });
+
+          card.appendChild(tfList);
+
+          const exp = document.createElement("div");
+          exp.className = "explanation" + (st.revealed ? " show" : "");
+          exp.innerHTML = `<strong>Đáp án:</strong> ${escapeHtml(q.explain)}`;
+          card.appendChild(exp);
+        } else if (q.type === "short") {
+          const sAns = state.answers[q.id] || { text: "", checked: false };
+          const box = document.createElement("div");
+          box.className = "short-box";
+
+          const input = document.createElement("input");
+          input.type = "text";
+          input.className = "short-input";
+          input.placeholder = "Nhập câu trả lời của bạn...";
+          input.value = sAns.text;
+          input.disabled = st.revealed;
+
+          input.addEventListener("input", e => {
+            if (!state.answers[q.id]) state.answers[q.id] = { text: "", checked: false };
+            state.answers[q.id].text = e.target.value;
+            updateStats();
+            renderPalette();
+          });
+
+          box.appendChild(input);
+
+          if (state.mode === "practice" && !st.revealed) {
+            const checkBtn = document.createElement("button");
+            checkBtn.type = "button";
+            checkBtn.className = "btn btn-primary";
+            checkBtn.textContent = "Kiểm tra";
+            checkBtn.addEventListener("click", () => {
+              if (!state.answers[q.id]) state.answers[q.id] = { text: input.value, checked: true };
+              else state.answers[q.id].checked = true;
+              renderQuestions();
+            });
+            box.appendChild(checkBtn);
+          }
+
+          card.appendChild(box);
+
+          const exp = document.createElement("div");
+          exp.className = "explanation" + (st.revealed ? " show" : "");
+          exp.innerHTML = `<strong>Đáp án tham khảo:</strong> ${escapeHtml(q.sampleAnswer)}`;
+          card.appendChild(exp);
+        }
+
+        el.list.appendChild(card);
+      });
+
+      renderPalette();
+      updateStats();
+    }
+
+    function setMode(newMode) {
+      state.mode = newMode;
+      state.examSubmitted = false;
+      state.answers = {};
+      el.btnPractice.classList.toggle("active-mode", newMode === "practice");
+      el.btnExam.classList.toggle("active-mode", newMode === "exam");
+      renderQuestions();
+    }
+
+    el.btnPractice.addEventListener("click", () => setMode("practice"));
+    el.btnExam.addEventListener("click", () => setMode("exam"));
+
+    el.btnSubmit.addEventListener("click", () => {
+      state.examSubmitted = true;
+      renderQuestions();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    el.filterLesson.addEventListener("change", e => {
+      state.lessonFilter = e.target.value;
+      renderQuestions();
+    });
+
+    el.btnRetryWrong.addEventListener("click", () => {
+      const wrongQuestions = getVisibleQuestions().filter(q => {
+        const st = getQuestionStatus(q);
+        return st.revealed && !st.correct;
+      });
+      if (wrongQuestions.length === 0) return;
+      state.questions = wrongQuestions;
+      state.lessonFilter = "all";
+      el.filterLesson.value = "all";
+      state.answers = {};
+      state.examSubmitted = false;
+      renderQuestions();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    el.btnReset.addEventListener("click", () => {
+      state.questions = ORIGINAL_QUESTIONS.map(q => ({ ...q }));
+      state.lessonFilter = "all";
+      el.filterLesson.value = "all";
+      state.answers = {};
+      state.examSubmitted = false;
+      renderQuestions();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    renderQuestions();
+  </script>
+</body>
+</html>
